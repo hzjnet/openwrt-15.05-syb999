@@ -17,6 +17,9 @@ board=$(ramips_board_name)
 board_config_update
 
 case $board in
+	243p)
+		ucidef_set_led_netdev "wan" "wan" "243p:green:wan" "br-lan" "eth0.2"
+		;;
 	3g-6200n)
 		set_wifi_led "edimax:amber:wlan"
 		set_usb_led "edimax:blue:3g"
@@ -27,6 +30,13 @@ case $board in
 	3g150b |\
 	3g300m)
 		set_usb_led "tenda:blue:3g"
+		;;
+	adtran-831-t5)
+		ucidef_set_led_switch "wan_status" "wan" "adtran-831-t5:green:status" "switch0" "0x01" "0x7" "0"
+		ucidef_set_led_switch "lan_green" "lan" "adtran-831-t5:green:lan" "switch0" "0x10" "0x4" "1"
+		ucidef_set_led_switch "lan_yellow" "lan-link" "adtran-831-t5:yellow:lan" "switch0" "0x10" "0x7" "0"
+		ucidef_set_led_switch "wan_green" "wan" "adtran-831-t5:green:wan" "switch0" "0x01" "0x4" "1"
+		ucidef_set_led_switch "wan_yellow" "wan-link" "adtran-831-t5:yellow:wan" "switch0" "0x01" "0x7" "0"
 		;;
 	ai-br100)
 		ucidef_set_led_netdev "wan" "wan" "aigale:blue:wan" "eth0.2"
@@ -59,6 +69,9 @@ case $board in
 		;;
 	bc2)
 		set_usb_led "bc2:blue:usb"
+		;;
+	betterspot)
+		ucidef_set_led_netdev "wlan" "WiFi" "betterspot:white:wlan" "wlan0"
 		;;
 	br6425)
 		set_wifi_led "edimax:orange:wlan"
@@ -113,6 +126,9 @@ case $board in
 	dir-320-b1 |\
 	esr-9753)
 		set_wifi_led "rt2800pci-phy0::radio"
+		;;
+	enjoylink)
+		set_wifi_led "enjoylink:blue:wifi"
 		;;
 	ex2700)
 		ucidef_set_led_default "power_r" "POWER (red)" "ex2700:red:power" "0"
@@ -250,6 +266,9 @@ case $board in
 		ucidef_set_led_default "power" "power" "linksys:white:power" "1"
 		ucidef_set_led_default "wifi" "wifi" "linksys:orange:wifi" "1"
 		;;
+	meiluyou-p1)
+		ucidef_set_led_netdev "wan" "wan" "p1:orange:wan" eth0.2
+		;;
 	mir3g)
 		ucidef_set_led_switch "wan-amber"  "WAN (amber)"  "mir3g:amber:wan"  "switch0" "0x02" "0x08"
 		ucidef_set_led_switch "lan1-amber" "LAN1 (amber)" "mir3g:amber:lan1" "switch0" "0x08" "0x08"
@@ -303,6 +322,10 @@ case $board in
 	wt3020)
 		ucidef_set_led_default "power" "power" "nexx:blue:power" "0"
 		;;
+	x9)
+		ucidef_set_led_default "blue" "BLUE" "x9:blue:led_b" "1"
+		ucidef_set_led_default "red" "RED" "x9:red:led_r" "1"
+		;;
 	xiaomi-miwifi-mini)
 		ucidef_set_led_default "power" "power" "xiaomi:yellow:status" "1"
 		set_usb_led "xiaomi:blue:status"
@@ -323,6 +346,9 @@ case $board in
 	dsbox-dsr1)
 		ucidef_set_led_netdev "wan" "WAN" "dsr1:green:status" "eth0.2" "tx rx"
 		;;
+	jcg-q20)
+		ucidef_set_led_default "status" "status" "jcg:blue:status" "1"
+		;;
 	jcg-y2)
 		ucidef_set_led_netdev "internet" "internet" "jcg:blue:internet" "eth0.2"
 		;;
@@ -339,6 +365,9 @@ case $board in
 		ucidef_set_led_netdev "wlan2g" "WiFi 2.4GHz" "nokia:blue:wlan2g" "wlan0"
 		ucidef_set_led_netdev "wlan5g" "WiFi 5GHz" "nokia:blue:wlan5g" "wlan1"
 		;;
+	treebear)
+       	ucidef_set_led_netdev "status" "status" "treebear:green:status" "eth0.2"
+		;;
 	psg1208)
 		ucidef_set_led_default "wps" "wps" "phicomm:white:wps" "1"
 		ucidef_set_led_netdev "wlan" "wlan" "phicomm:white:wlan2g" "wlan1"
@@ -346,9 +375,16 @@ case $board in
 	psg1218)
 		ucidef_set_led_default "system" "system" "psg1218:yellow:status" "1"
 		;;
+	urouter-se)
+		ucidef_set_led_netdev "wlan" "WiFi" "urouter:green:wlan" "wlan0"
+		;;
 	xiaoyu-xy-c5)
 		ucidef_set_led_default "system" "system" "xiaoyu-xy-c5:green:system" "1"
 		ucidef_set_led_netdev "work" "work" "xiaoyu-xy-c5:green:work" "eth0.2"
+		;;
+	yb-801)
+		ucidef_set_led_default "blue" "BLUE" "yb:blue:led_r" "1"
+		ucidef_set_led_switch "wan" "WAN_OFF" "yb:red:led_l" "switch0" "0x00"
 		;;
 	zbt-wg2626)
 		ucidef_set_led_default "power" "power" "zbt-wg2626:green:power" "1"

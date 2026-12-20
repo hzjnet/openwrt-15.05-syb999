@@ -327,6 +327,9 @@ ar71xx_board_detect() {
 	*"100mshBOX HQ65")
 		name="hq65"
 		;;
+	*"100mshBOX HQ65 DS1307")
+		name="hq65-ds1307"
+		;;
 	*"AC1750DB")
 		name="f9k1115v2"
 		;;
@@ -375,6 +378,9 @@ ar71xx_board_detect() {
 	*"CSAC reference board")
 		name="csac"
 		;;
+	*"ZTE E8820")
+		name="e8820"
+		;;
 	*"XiaoMi4-PRO")
 		name="mi4pro"
 		;;
@@ -404,6 +410,12 @@ ar71xx_board_detect() {
 		;;
 	*AP83)
 		name="ap83"
+		;;
+	*"AP210-AT-LTE9X07")
+		name="ap210-at-lte9x07"
+		;;
+	*"AP220")
+		name="ap220"
 		;;
 	*"Archer C5")
 		name="archer-c5"
@@ -515,6 +527,15 @@ ar71xx_board_detect() {
 	*JWAP003)
 		name="jwap003"
 		;;
+	*"Keewifi Kisslink NB1210")
+		name="kisslink-nb1210"
+		;;
+	*"Keewifi Kisslink NB1210 I2S")
+		name="kisslink-nb1210-i2s"
+		;;
+	*"H3C WTU430H")
+		name="h3c-wtu430h"
+		;;
 	*"Hornet-UB")
 		local size
 		size=$(awk '/firmware/ { print $2 }' /proc/mtd)
@@ -572,6 +593,9 @@ ar71xx_board_detect() {
 	*"My Net N750")
 		name="mynet-n750"
 		;;
+	*"NAP-3600-P Panel AP")
+ 		name="nap-3600-p"
+ 		;;
 	*"WD My Net Wi-Fi Range Extender")
 		name="mynet-rext"
 		;;
@@ -728,6 +752,9 @@ ar71xx_board_detect() {
 	*RW2458N)
 		name="rw2458n"
 		;;
+	*"SJ-WP35")
+		name="sj-wp35"
+		;;
 	*"SMART-300")
 		name="smart-300"
 		;;
@@ -857,7 +884,7 @@ ar71xx_board_detect() {
 	*"TL-WR842N/ND v2")
 		name="tl-wr842n-v2"
 		;;
-	*"TL-MW300-r4")
+	*"MW300R v4")
 		name="tl-mw300-r4"
 		;;
 	*"PISEN_WFR101N")
@@ -866,9 +893,15 @@ ar71xx_board_detect() {
 	*"PISEN_WMB001N")
 		name="pisen-wmb001n"
 		;;
+	*"ZM-WR2500")
+		name="zmwr2500"
+		;;
 	*"PISEN_WPR003N")
 		name="pisen-wpr003n"
 		;;
+	*"PISEN WMM003N")
+ 		name="pisen-wmm003n"
+ 		;;
 	*TL-WR941ND)
 		name="tl-wr941nd"
 		;;
@@ -911,6 +944,9 @@ ar71xx_board_detect() {
 	*"XinXanG X-WAP750")
 		name="xinxang-x-wap750"
 		;;
+	*"WAP2600-211-PE")
+		name="wap2600-211-pe"
+		;;
 	"WeIO"*)
 		name="weio"
 		;;
@@ -922,6 +958,9 @@ ar71xx_board_detect() {
 		;;
 	*WLAE-AG300N)
 		name="wlae-ag300n"
+		;;
+	*"uRouter Plus")
+		name="urouter-plus"
 		;;
 	*"UniFiAP Outdoor")
 		name="unifi-outdoor"
@@ -1031,6 +1070,14 @@ ar71xx_board_detect() {
 	*"HiWiFi HC6361")
 		name="hiwifi-hc6361"
 		;;
+	esac
+
+	# ZM-WR2500 / CN6619 explicit fallback (large-case quirk: patterns inside
+	# the big machine case above do not match this board on busybox ash)
+	case "$machine" in
+		*ZM-WR2500*|*CN6619*)
+			name="zmwr2500"
+			;;
 	esac
 
 	[ -z "$AR71XX_MODEL" ] && [ "${machine:0:8}" = 'TP-LINK ' ] && \

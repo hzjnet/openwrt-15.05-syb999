@@ -183,6 +183,8 @@ platform_check_image() {
 	ap136-020 | \
 	ap135-020 | \
 	ap96 | \
+	ap210-at-lte9x07 | \
+	ap220 | \
 	bxu2000n-2-a1 | \
 	db120 | \
 	dw33d | \
@@ -190,6 +192,7 @@ platform_check_image() {
 	hornet-ub | \
 	mr12 | \
 	mr16 | \
+	sj-wp35 |\
 	xinxang-x-wap750 | \
 	wpj558 | \
 	zcn-1523h-2 | \
@@ -224,6 +227,7 @@ platform_check_image() {
 	hiwifi-hc6361 | \
 	hornet-ub-x2 | \
 	hq65 | \
+	hq65-ds1307 | \
 	mzk-w04nu | \
 	mzk-w300nh | \
 	tew-632brp | \
@@ -256,6 +260,8 @@ platform_check_image() {
 	unifi-outdoor | \
 	carambola2 | \
 	belair20e11 | \
+	e8820 | \
+	zmwr2500 | \
 	weio )
 		[ "$magic" != "2705" ] && {
 			echo "Invalid image type."
@@ -326,6 +332,8 @@ platform_check_image() {
 	el-mini | \
 	fap-022wld | \
 	gl-inet | \
+	kisslink-nb1210 | \
+	kisslink-nb1210-i2s | \
 	ikuai-ap | \
 	mc-mac1200r | \
 	minibox-v1 |\
@@ -374,6 +382,7 @@ platform_check_image() {
 	pisen-wfr101n | \
 	pisen-wmb001n | \
 	pisen-wpr003n | \
+	pisen-wmm003n | \
 	tl-wr842n-v2 | \
 	tl-wr941nd | \
 	tl-wr941nd-v5 | \
@@ -381,7 +390,30 @@ platform_check_image() {
 	tl-wr1041n-v2 | \
 	tl-wr1043nd | \
 	tl-wr1043nd-v2 | \
+	urouter-plus | \
+	wap2600-211-pe | \
 	tl-wr2543n)
+		# pisen-wmb001n exists with two flash layouts (see the machine
+		# setup): the original vendor bootloader one, which stores an
+		# OKLI loader and therefore uses an OKLI image, and the breed
+		# one, which keeps the TP-LINK tag.  Reject images which do not
+		# match the layout of the running system.
+		if [ "$board" = "pisen-wmb001n" ]; then
+			if [ "$magic_long" = "4f4b4c49" ]; then
+				grep -q '"loader"' /proc/mtd || {
+					echo "Invalid image type, this image is for the original bootloader."
+					return 1
+				}
+
+				return 0
+			fi
+
+			grep -q '"loader"' /proc/mtd && {
+				echo "Invalid image type, this image is for breed."
+				return 1
+			}
+		fi
+
 		[ "$magic" != "0100" ] && {
 			echo "Invalid image type."
 			return 1
@@ -414,6 +446,7 @@ platform_check_image() {
 		return 1
 		;;
 
+	nap-3600-p | \
 	k2t)
 		[ "$magic_long" != "27051956" ] && {
 			echo "Invalid image type."
@@ -423,6 +456,7 @@ platform_check_image() {
 		return 0
 		;;
 
+	h3c-wtu430h | \
 	csac)
 		[ "$magic_long" != "68737173" -a "$magic_long" != "19852003" ] && {
 			echo "Invalid image type."

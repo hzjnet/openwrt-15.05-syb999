@@ -46,6 +46,14 @@ fap-022wld)
 	ucidef_add_switch_vlan "switch0" "1" "0 2 3"
 	;;
 
+h3c-wtu430h)
+	ucidef_set_interfaces_lan_wan "eth0.1" "eth0.2"
+	ucidef_add_switch "switch0" "1" "1"
+	ucidef_add_switch_vlan "switch0" "1" "0t 2 3 4 5"
+	ucidef_add_switch_vlan "switch0" "2" "0t 1"
+	;;
+
+hq65-ds1307 | \
 hq65)
 	ucidef_set_interfaces_lan_wan "eth1" "eth0"
 	;;
@@ -73,6 +81,11 @@ k2t)
 	[ -n "$mac_lan" ] && ucidef_set_interface_macaddr "lan" "$mac_lan"
 	mac_wan=$(macaddr_add "$mac_lan" +1)
 	[ -n "$mac_wan" ] && ucidef_set_interface_macaddr "wan" "$mac_wan"
+	;;
+
+kisslink-nb1210-i2s | \
+kisslink-nb1210)
+	ucidef_set_interfaces_lan_wan "eth0.9" "eth0"
 	;;
 
 csac)
@@ -138,6 +151,12 @@ tl-wdr4900-v2)
 	ucidef_add_switch "switch0" "1" "1"
 	ucidef_add_switch_vlan "switch0" "1" "0 2 3 4 5"
 	ucidef_add_switch_vlan "switch0" "2" "1 6"
+	;;
+
+ap220)
+	ucidef_set_interfaces_lan_wan "eth0" "eth1"
+	ucidef_add_switch "switch0" "1" "1"
+	ucidef_add_switch_vlan "switch0" "1" "0 1 2 6"
 	;;
 
 bsb)
@@ -272,6 +291,14 @@ ap113)
 	ucidef_add_switch_vlan "switch0" "2" "0t 2"
 	;;
 
+ap210-at-lte9x07)
+	ucidef_set_interfaces_lan_wan "eth1" "eth0"
+	mac_lan=$(cat /sys/class/net/eth0/address)
+	[ -n "$mac_lan" ] && ucidef_set_interface_macaddr "lan" "$mac_lan"
+	mac_wan=$(macaddr_add "$mac_lan" -1)
+	[ -n "$mac_wan" ] && ucidef_set_interface_macaddr "wan" "$mac_wan"
+	;;
+
 el-m150)
 	ucidef_set_interfaces_lan_wan "eth1" "eth0"
 	ucidef_add_switch "switch0" "1" "1"
@@ -306,6 +333,13 @@ tl-wr941nd)
 	ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan"
 	;;
 
+sj-wp35)
+	ucidef_set_interfaces_lan_wan "eth0" "eth1"
+	ucidef_add_switch "switch0" "1" "1"
+	ucidef_add_switch_vlan "switch0" "1" "0 1 2 3 4"
+	ucidef_add_switch_vlan "switch0" "2" "5 6"
+	;;
+
 r6100 |\
 smart-300 |\
 dir-615-i1 |\
@@ -329,6 +363,14 @@ wpn824n)
 	ucidef_add_switch_vlan "switch0" "1" "0 1 2 3 4"
 	;;
 
+zmwr2500)
+	# Single physical port (GMAC0 -> internal switch phy0) used as WAN.
+	# eth1 has no physical jack but is kept as LAN so br-lan exists
+	# (WiFi joins br-lan; without a lan interface wifi clients get no DHCP).
+	# SSH access comes in via WAN (see panel-ap-setup firewall rule).
+	ucidef_set_interfaces_lan_wan "eth1" "eth0"
+	;;
+
 uap-pro)
 	ucidef_set_interfaces_lan_wan "eth0.1" "eth0.2"
 	ucidef_add_switch "switch0" "1" "1"
@@ -340,6 +382,13 @@ nanostation-m-xw)
 	ucidef_set_interfaces_lan_wan "eth0.1" "eth0.2"
 	ucidef_add_switch "switch0" "1" "1"
 	ucidef_add_switch_vlan "switch0" "1" "0t 5"
+	ucidef_add_switch_vlan "switch0" "2" "0t 1"
+	;;
+
+nap-3600-p)
+	ucidef_set_interfaces_lan_wan "eth0.1" "eth0.2"
+	ucidef_add_switch "switch0" "1" "1"
+	ucidef_add_switch_vlan "switch0" "1" "0t 2 3 4"
 	ucidef_add_switch_vlan "switch0" "2" "0t 1"
 	;;
 
@@ -391,6 +440,17 @@ wndr4300)
 	mac_lan=$(mtd_get_mac_binary caldata 0)
 	[ -n "$mac_lan" ] && ucidef_set_interface_macaddr "lan" "$mac_lan"
 	mac_wan=$(mtd_get_mac_binary caldata 6)
+	[ -n "$mac_wan" ] && ucidef_set_interface_macaddr "wan" "$mac_wan"
+	;;
+
+e8820)
+	ucidef_set_interfaces_lan_wan "eth0.1" "eth0.2"
+	ucidef_add_switch "switch0" "1" "1"
+	ucidef_add_switch_vlan "switch0" "1" "0t 1 2 3 4"
+	ucidef_add_switch_vlan "switch0" "2" "0t 5"
+	mac_lan=$(cat /sys/class/net/eth0/address)
+	[ -n "$mac_lan" ] && ucidef_set_interface_macaddr "lan" "$mac_lan"
+	mac_wan=$(macaddr_add "$mac_lan" -1)
 	[ -n "$mac_wan" ] && ucidef_set_interface_macaddr "wan" "$mac_wan"
 	;;
 
@@ -469,6 +529,17 @@ dir-505-a1)
 	ucidef_set_interface_lan "eth1"
 	;;
 
+urouter-plus)
+	ucidef_set_interfaces_lan_wan "eth1.1" "eth1.2"
+	ucidef_add_switch "switch0" "1" "1"
+	ucidef_add_switch_vlan "switch0" "1" "0t 1"
+	ucidef_add_switch_vlan "switch0" "2" "0t 4"
+	mac_lan=$(cat /sys/class/net/eth1/address)
+	[ -n "$mac_lan" ] && ucidef_set_interface_macaddr "lan" "$mac_lan"
+	mac_wan=$(macaddr_add "$mac_lan" -1)
+	[ -n "$mac_wan" ] && ucidef_set_interface_macaddr "wan" "$mac_wan"
+	;;
+
 alfa-ap96 |\
 alfa-nx |\
 ap83 |\
@@ -479,6 +550,7 @@ pb44 |\
 routerstation|\
 tl-wr710n |\
 tl-wr720n-v3|\
+wap2600-211-pe|\
 wpe72)
 	ucidef_set_interfaces_lan_wan "eth1" "eth0"
 	;;

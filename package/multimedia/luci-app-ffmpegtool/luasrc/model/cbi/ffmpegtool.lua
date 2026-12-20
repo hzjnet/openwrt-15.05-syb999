@@ -121,6 +121,18 @@ audio_format:value("wav")
 audio_format.default = "mp3"
 audio_format.rempty  = false
 
+audio_add_silence=s:taboption("audio_setting", Flag, "audio_add_silence", translate("add silence at the beginning"))
+audio_add_silence.default = ""
+audio_add_silence.rmempty = true
+
+audio_silence_duration = s:taboption("audio_setting", Value, "audio_silence_duration", translate("silent duration"))
+audio_silence_duration:depends( "audio_add_silence", "1" )
+audio_silence_duration.datatype = "uinteger"
+audio_silence_duration.placeholder = "5000"
+audio_silence_duration.default = "5000"
+audio_silence_duration.rmempty = true
+audio_silence_duration.description = translate("5000 is 5 seconds")
+
 audio_sept=s:taboption("audio_setting", Flag, "audio_separate", translate("separate audio"))
 audio_sept.default = ""
 
@@ -281,9 +293,19 @@ risingfalling_tone.description = translate("increase CPU loading")
 a_speed_governing=s:taboption("audio_setting", ListValue, "a_speed_governing", translate("Speed governing"))
 a_speed_governing.placeholder = "none"
 a_speed_governing:value("none")
+a_speed_governing:value("0.2")
 a_speed_governing:value("0.5")
+a_speed_governing:value("0.8")
 a_speed_governing:value("1.0")
+a_speed_governing:value("1.1")
+a_speed_governing:value("1.2")
+a_speed_governing:value("1.3")
+a_speed_governing:value("1.4")
 a_speed_governing:value("1.5")
+a_speed_governing:value("1.6")
+a_speed_governing:value("1.7")
+a_speed_governing:value("1.8")
+a_speed_governing:value("1.9")
 a_speed_governing:value("2.0")
 a_speed_governing.default = "none"
 a_speed_governing.rempty  = false
@@ -361,7 +383,7 @@ video_x2645:value("libx265")
 video_x2645.description = translate("increase CPU loading")
 
 image_effects=s:taboption("video_setting", Flag, "image_effects", translate("image effects"))
-image_effects:depends({ screen_merge = "", video_adjustspeed = "" })
+image_effects:depends({ screen_merge = "", video_adjustspeed = "", video_expan = "" })
 image_effects.description = translate("increase CPU loading when open")
 
 video_horizontally = s:taboption("video_setting", Flag, "video_horizontally", translate("flip image horizontally"))
@@ -402,6 +424,82 @@ video_crop.description = translate("default set is capture 100% width and 50% he
 video_blackandwhite = s:taboption("video_setting", Flag, "video_blackandwhite", translate("black-and-white"))
 video_blackandwhite:depends( "image_effects", "1" )
 
+video_separate = s:taboption("video_setting", Flag, "video_separate", translate("separate scenes"))
+video_separate:depends( "image_effects", "1" )
+
+video_separate_direction = s:taboption("video_setting", ListValue, "video_separate_direction", translate("separate direction"))
+video_separate_direction:depends( "video_separate", "1" )
+video_separate_direction:value("vertical",translate("vertical"))
+video_separate_direction:value("horizontal",translate("horizontal"))
+video_separate_direction.default = "vertical"
+video_separate_direction.rempty  = true
+
+video_separate_size = s:taboption("video_setting", Value, "video_separate_size", translate("width of dividing line"))
+video_separate_size:depends( "video_separate", "1" )
+video_separate_size.datatype = "uinteger"
+video_separate_size.placeholder = "20"
+video_separate_size.default = "20"
+video_separate_size.rmempty = true
+
+video_separate_color = s:taboption("video_setting", ListValue, "video_separate_color", translate("separate line color"))
+video_separate_color:depends( "video_separate", "1" )
+video_separate_color:value("black",translate("black"))
+video_separate_color:value("white",translate("white"))
+video_separate_color:value("red",translate("red"))
+video_separate_color:value("green",translate("green"))
+video_separate_color:value("blue",translate("blue"))
+video_separate_color:value("yellow",translate("yellow"))
+video_separate_color:value("pink",translate("pink"))
+video_separate_color:value("grey",translate("grey"))
+video_separate_color:value("orange",translate("orange"))
+video_separate_color:value("purple",translate("purple"))
+video_separate_color:value("cyan",translate("cyan"))
+video_separate_color.default = "black"
+video_separate_color.rempty  = true
+
+video_separate_color_transparency = s:taboption("video_setting", ListValue, "video_separate_color_transparency", translate("transparency list"))
+video_separate_color_transparency:depends( "video_separate", "1" )
+video_separate_color_transparency:value("@1",translate("off"))
+video_separate_color_transparency:value("@0.8",translate("little"))
+video_separate_color_transparency:value("@0.5",translate("half"))
+video_separate_color_transparency:value("@0.2",translate("almost"))
+video_separate_color_transparency.default = "@1"
+video_separate_color_transparency.rempty  = true
+
+video_expan = s:taboption("video_setting", Flag, "video_expan", translate("expand canvas"))
+video_expan:depends({ screen_merge = "", video_adjustspeed = "", image_effects = "" })
+video_expan.description = translate("significantly solves the scale imbalance caused by changing the resolution after filling with the extended canvas")
+
+video_expand_direction = s:taboption("video_setting", ListValue, "video_expand_direction", translate("expand direction"))
+video_expand_direction:depends( "video_expan", "1" )
+video_expand_direction:value("left and right",translate("left and right"))
+video_expand_direction:value("top and bottom",translate("top and bottom"))
+video_expand_direction.default = "left and right"
+video_expand_direction.rempty  = true
+
+video_expand_size = s:taboption("video_setting", Value, "video_expand_size", translate("increased pixels on the canvas"))
+video_expand_size:depends( "video_expan", "1" )
+video_expand_size.datatype = "uinteger"
+video_expand_size.placeholder = "420"
+video_expand_size.default = "420"
+video_expand_size.rmempty = true
+
+video_expand_color = s:taboption("video_setting", ListValue, "video_expand_color", translate("canvas color"))
+video_expand_color:depends( "video_expan", "1" )
+video_expand_color:value("black",translate("black"))
+video_expand_color:value("white",translate("white"))
+video_expand_color:value("red",translate("red"))
+video_expand_color:value("green",translate("green"))
+video_expand_color:value("blue",translate("blue"))
+video_expand_color:value("yellow",translate("yellow"))
+video_expand_color:value("pink",translate("pink"))
+video_expand_color:value("grey",translate("grey"))
+video_expand_color:value("orange",translate("orange"))
+video_expand_color:value("purple",translate("purple"))
+video_expand_color:value("cyan",translate("cyan"))
+video_expand_color.default = "black"
+video_expand_color.rempty  = true
+
 screen_merge=s:taboption("video_setting", Flag, "screen_merge", translate("screen merge"))
 screen_merge.default = ""
 screen_merge:depends({ image_effects = "", video_adjustspeed = "" })
@@ -414,6 +512,7 @@ enable_merge:value("top and bottom",translate("top and bottom"))
 enable_merge:value("one by one",translate("one by one"))
 enable_merge:value("merge video and audio",translate("merge video and audio"))
 enable_merge:value("merge video to picture",translate("merge video to picture"))
+enable_merge:value("merge picture onto video",translate("merge picture onto video"))
 enable_merge:value("overlay in the middle",translate("overlay in the middle"))
 enable_merge:value("custom overley",translate("custom overley"))
 enable_merge.default = "left and right"
@@ -480,6 +579,35 @@ picture_custom_4.default = "120:20"
 picture_custom_4.rmempty = true
 picture_custom_4.description = translate("120:20 means:the pixel at coordinates 120,20")
 
+picture_merge_new=s:taboption("video_setting", ListValue, "picture_merge_new", translate("merge picture onto video"))
+picture_merge_new:depends( "enable_merge", "merge picture onto video" )
+picture_merge_new:value("one video and one picture",translate("one video and one picture"))
+picture_merge_new.default = "one video and one picture"
+picture_merge_new.rempty  = true
+picture_merge_new.description = translate("overlay the picture onto the designated coordinates of the video")
+
+merge_new_input1 = s:taboption("video_setting", Value, "merge_new_input1", translate("video file"))
+merge_new_input1:depends( "picture_merge_new", "one video and one picture" )
+merge_new_input1.datatype = "string"
+merge_new_input1.placeholder = "/mnt/sda1/input1.mp4"
+merge_new_input1.default = "/mnt/sda1/input1.mp4"
+merge_new_input1.rmempty = true
+
+merge_new_input2 = s:taboption("video_setting", Value, "merge_new_input2", translate("picture file"))
+merge_new_input2:depends( "picture_merge_new", "one video and one picture" )
+merge_new_input2.datatype = "string"
+merge_new_input2.placeholder = "/mnt/sda1/input2.png"
+merge_new_input2.default = "/mnt/sda1/input2.png"
+merge_new_input2.rmempty = true
+
+merge_new_coordinate = s:taboption("video_setting", Value, "merge_new_coordinate", translate("overlay coordinate"))
+merge_new_coordinate:depends( "picture_merge_new", "one video and one picture" )
+merge_new_coordinate.datatype = "string"
+merge_new_coordinate.placeholder = "120:20"
+merge_new_coordinate.default = "120:20"
+merge_new_coordinate.rmempty = true
+merge_new_coordinate.description = translate("120:20 means:the pixel at coordinates 120,20")
+
 video_custom_1 = s:taboption("video_setting", Value, "video_custom_1", translate("modify the screen resolution of input2 video"))
 video_custom_1:depends( "enable_merge", "custom overley" )
 video_custom_1.datatype = "string"
@@ -541,6 +669,7 @@ vide_duration.default = "5"
 vide_duration.rmempty = true
 
 video_mute = s:taboption("video_setting", Flag, "video_mute", translate("Mute"))
+video_mute:depends( "audio_denoising", "" )
 video_mute.default = ""
 
 video_picture = s:taboption("video_setting", Flag, "video_picture", translate("Save to picture"))
@@ -575,8 +704,23 @@ picture_resolution.placeholder = "1280x720"
 picture_resolution.default = "1280x720"
 picture_resolution.rmempty = true
 
+fix_android=s:taboption("video_setting", Flag, "fix_android", translate("fix display for android"))
+fix_android:depends( "picture_tovideo", "1" )
+
+audio_denoising=s:taboption("video_setting", Flag, "audio_denoising", translate("Adaptive Fast Filtering for Temporal Denoising‌"))
+audio_denoising:depends( "video_mute", "" )
+audio_denoising.default = ""
+
+audio_components=s:taboption("video_setting", ListValue, "audio_components", translate("value of denoising"))
+audio_components:depends( "audio_denoising", "1" )
+audio_components:value("-30",translate("whisper"))
+audio_components:value("-20",translate("clear vocals"))
+audio_components:value("-10",translate("speak loudly"))
+audio_components.default = "-20"
+audio_components.rempty  = true
+
 video_copy = s:taboption("video_setting", Flag, "video_copy", translate("Fast copy"))
-video_copy:depends({ image_effects = "", video_x2645 = "none", video_picture = "", picture_tovideo = "" })
+video_copy:depends({ image_effects = "", video_x2645 = "none", video_picture = "", picture_tovideo = "", audio_denoising = "" })
 
 video_ready = s:taboption("video_setting", Flag, "video_ready", translate("Setup ready"))
 video_ready.description = translate("Save/apply first please")

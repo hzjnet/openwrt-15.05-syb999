@@ -1,0 +1,240 @@
+--- a/drivers/net/wireless/ath/ath9k/common-init.c	2021-06-06 22:16:07.997837800 +0800
++++ b/drivers/net/wireless/ath/ath9k/common-init.c	2026-09-01 22:17:18.826090510 +0800
+@@ -51,6 +51,60 @@
+ 	CHAN2G(2467, 11), /* Channel 12 */
+ 	CHAN2G(2472, 12), /* Channel 13 */
+ 	CHAN2G(2484, 13), /* Channel 14 */
++	/* Super-channel hack: extended 2.4 GHz channels (2397..2732 MHz, low 2312-2392 RF-dead on AR9341) */
++	CHAN2G(2397, 14), /* 2397 MHz */
++	CHAN2G(2402, 15), /* 2402 MHz */
++	CHAN2G(2407, 16), /* 2407 MHz */
++	CHAN2G(2487, 17), /* 2487 MHz */
++	CHAN2G(2492, 18), /* 2492 MHz */
++	CHAN2G(2497, 19), /* 2497 MHz */
++	CHAN2G(2502, 20), /* 2502 MHz */
++	CHAN2G(2507, 21), /* 2507 MHz */
++	CHAN2G(2512, 22), /* 2512 MHz */
++	CHAN2G(2517, 23), /* 2517 MHz */
++	CHAN2G(2522, 24), /* 2522 MHz */
++	CHAN2G(2527, 25), /* 2527 MHz */
++	CHAN2G(2532, 26), /* 2532 MHz */
++	CHAN2G(2537, 27), /* 2537 MHz */
++	CHAN2G(2542, 28), /* 2542 MHz */
++	CHAN2G(2547, 29), /* 2547 MHz */
++	CHAN2G(2552, 30), /* 2552 MHz */
++	CHAN2G(2557, 31), /* 2557 MHz */
++	CHAN2G(2562, 32), /* 2562 MHz */
++	CHAN2G(2567, 33), /* 2567 MHz */
++	CHAN2G(2572, 34), /* 2572 MHz */
++	CHAN2G(2577, 35), /* 2577 MHz */
++	CHAN2G(2582, 36), /* 2582 MHz */
++	CHAN2G(2587, 37), /* 2587 MHz */
++	CHAN2G(2592, 38), /* 2592 MHz */
++	CHAN2G(2597, 39), /* 2597 MHz */
++	CHAN2G(2602, 40), /* 2602 MHz */
++	CHAN2G(2607, 41), /* 2607 MHz */
++	CHAN2G(2612, 42), /* 2612 MHz */
++	CHAN2G(2617, 43), /* 2617 MHz */
++	CHAN2G(2622, 44), /* 2622 MHz */
++	CHAN2G(2627, 45), /* 2627 MHz */
++	CHAN2G(2632, 46), /* 2632 MHz */
++	CHAN2G(2637, 47), /* 2637 MHz */
++	CHAN2G(2642, 48), /* 2642 MHz */
++	CHAN2G(2647, 49), /* 2647 MHz */
++	CHAN2G(2652, 50), /* 2652 MHz */
++	CHAN2G(2657, 51), /* 2657 MHz */
++	CHAN2G(2662, 52), /* 2662 MHz */
++	CHAN2G(2667, 53), /* 2667 MHz */
++	CHAN2G(2672, 54), /* 2672 MHz */
++	CHAN2G(2677, 55), /* 2677 MHz */
++	CHAN2G(2682, 56), /* 2682 MHz */
++	CHAN2G(2687, 57), /* 2687 MHz */
++	CHAN2G(2692, 58), /* 2692 MHz */
++	CHAN2G(2697, 59), /* 2697 MHz */
++	CHAN2G(2702, 60), /* 2702 MHz */
++	CHAN2G(2707, 61), /* 2707 MHz */
++	CHAN2G(2712, 62), /* 2712 MHz */
++	CHAN2G(2717, 63), /* 2717 MHz */
++	CHAN2G(2722, 64), /* 2722 MHz */
++	CHAN2G(2727, 65), /* 2727 MHz */
++	CHAN2G(2732, 66), /* 2732 MHz */
+ };
+ 
+ /* Some 5 GHz radios are actually tunable on XXXX-YYYY
+@@ -59,33 +130,138 @@
+  * this static */
+ static const struct ieee80211_channel ath9k_5ghz_chantable[] = {
+ 	/* _We_ call this UNII 1 */
+-	CHAN5G(5180, 14), /* Channel 36 */
+-	CHAN5G(5200, 15), /* Channel 40 */
+-	CHAN5G(5220, 16), /* Channel 44 */
+-	CHAN5G(5240, 17), /* Channel 48 */
+-	/* _We_ call this UNII 2 */
+-	CHAN5G(5260, 18), /* Channel 52 */
+-	CHAN5G(5280, 19), /* Channel 56 */
+-	CHAN5G(5300, 20), /* Channel 60 */
+-	CHAN5G(5320, 21), /* Channel 64 */
+-	/* _We_ call this "Middle band" */
+-	CHAN5G(5500, 22), /* Channel 100 */
+-	CHAN5G(5520, 23), /* Channel 104 */
+-	CHAN5G(5540, 24), /* Channel 108 */
+-	CHAN5G(5560, 25), /* Channel 112 */
+-	CHAN5G(5580, 26), /* Channel 116 */
+-	CHAN5G(5600, 27), /* Channel 120 */
+-	CHAN5G(5620, 28), /* Channel 124 */
+-	CHAN5G(5640, 29), /* Channel 128 */
+-	CHAN5G(5660, 30), /* Channel 132 */
+-	CHAN5G(5680, 31), /* Channel 136 */
+-	CHAN5G(5700, 32), /* Channel 140 */
+-	/* _We_ call this UNII 3 */
+-	CHAN5G(5745, 33), /* Channel 149 */
+-	CHAN5G(5765, 34), /* Channel 153 */
+-	CHAN5G(5785, 35), /* Channel 157 */
+-	CHAN5G(5805, 36), /* Channel 161 */
+-	CHAN5G(5825, 37), /* Channel 165 */
++	CHAN5G(5180, 67), /* 5180 MHz */
++	CHAN5G(5200, 68), /* 5200 MHz */
++	CHAN5G(5220, 69), /* 5220 MHz */
++	CHAN5G(5240, 70), /* 5240 MHz */
++	CHAN5G(5260, 71), /* 5260 MHz */
++	CHAN5G(5280, 72), /* 5280 MHz */
++	CHAN5G(5300, 73), /* 5300 MHz */
++	CHAN5G(5320, 74), /* 5320 MHz */
++	CHAN5G(5500, 75), /* 5500 MHz */
++	CHAN5G(5520, 76), /* 5520 MHz */
++	CHAN5G(5540, 77), /* 5540 MHz */
++	CHAN5G(5560, 78), /* 5560 MHz */
++	CHAN5G(5580, 79), /* 5580 MHz */
++	CHAN5G(5600, 80), /* 5600 MHz */
++	CHAN5G(5620, 81), /* 5620 MHz */
++	CHAN5G(5640, 82), /* 5640 MHz */
++	CHAN5G(5660, 83), /* 5660 MHz */
++	CHAN5G(5680, 84), /* 5680 MHz */
++	CHAN5G(5700, 85), /* 5700 MHz */
++	CHAN5G(5745, 86), /* 5745 MHz */
++	CHAN5G(5765, 87), /* 5765 MHz */
++	CHAN5G(5785, 88), /* 5785 MHz */
++	CHAN5G(5805, 89), /* 5805 MHz */
++	CHAN5G(5825, 90), /* 5825 MHz */
++	/* Super-channel hack: extended 5 GHz channels (4920..6100 MHz) */
++	CHAN5G(4920, 91), /* 4920 MHz */
++	CHAN5G(4925, 92), /* 4925 MHz */
++	CHAN5G(4930, 93), /* 4930 MHz */
++	CHAN5G(4935, 94), /* 4935 MHz */
++	CHAN5G(4940, 95), /* 4940 MHz */
++	CHAN5G(4945, 96), /* 4945 MHz */
++	CHAN5G(4950, 97), /* 4950 MHz */
++	CHAN5G(4955, 98), /* 4955 MHz */
++	CHAN5G(4960, 99), /* 4960 MHz */
++	CHAN5G(4965, 100), /* 4965 MHz */
++	CHAN5G(4970, 101), /* 4970 MHz */
++	CHAN5G(4975, 102), /* 4975 MHz */
++	CHAN5G(4980, 103), /* 4980 MHz */
++	CHAN5G(4985, 104), /* 4985 MHz */
++	CHAN5G(4990, 105), /* 4990 MHz */
++	CHAN5G(4995, 106), /* 4995 MHz */
++	CHAN5G(5000, 107), /* 5000 MHz */
++	CHAN5G(5005, 108), /* 5005 MHz */
++	CHAN5G(5010, 109), /* 5010 MHz */
++	CHAN5G(5015, 110), /* 5015 MHz */
++	CHAN5G(5020, 111), /* 5020 MHz */
++	CHAN5G(5025, 112), /* 5025 MHz */
++	CHAN5G(5030, 113), /* 5030 MHz */
++	CHAN5G(5035, 114), /* 5035 MHz */
++	CHAN5G(5040, 115), /* 5040 MHz */
++	CHAN5G(5045, 116), /* 5045 MHz */
++	CHAN5G(5050, 117), /* 5050 MHz */
++	CHAN5G(5055, 118), /* 5055 MHz */
++	CHAN5G(5060, 119), /* 5060 MHz */
++	CHAN5G(5065, 120), /* 5065 MHz */
++	CHAN5G(5070, 121), /* 5070 MHz */
++	CHAN5G(5075, 122), /* 5075 MHz */
++	CHAN5G(5080, 123), /* 5080 MHz */
++	CHAN5G(5085, 124), /* 5085 MHz */
++	CHAN5G(5090, 125), /* 5090 MHz */
++	CHAN5G(5095, 126), /* 5095 MHz */
++	CHAN5G(5100, 127), /* 5100 MHz */
++	CHAN5G(5105, 128), /* 5105 MHz */
++	CHAN5G(5110, 129), /* 5110 MHz */
++	CHAN5G(5115, 130), /* 5115 MHz */
++	CHAN5G(5120, 131), /* 5120 MHz */
++	CHAN5G(5125, 132), /* 5125 MHz */
++	CHAN5G(5130, 133), /* 5130 MHz */
++	CHAN5G(5135, 134), /* 5135 MHz */
++	CHAN5G(5140, 135), /* 5140 MHz */
++	CHAN5G(5145, 136), /* 5145 MHz */
++	CHAN5G(5150, 137), /* 5150 MHz */
++	CHAN5G(5155, 138), /* 5155 MHz */
++	CHAN5G(5160, 139), /* 5160 MHz */
++	CHAN5G(5165, 140), /* 5165 MHz */
++	CHAN5G(5170, 141), /* 5170 MHz */
++	CHAN5G(5175, 142), /* 5175 MHz */
++	CHAN5G(5830, 143), /* 5830 MHz */
++	CHAN5G(5835, 144), /* 5835 MHz */
++	CHAN5G(5840, 145), /* 5840 MHz */
++	CHAN5G(5845, 146), /* 5845 MHz */
++	CHAN5G(5850, 147), /* 5850 MHz */
++	CHAN5G(5855, 148), /* 5855 MHz */
++	CHAN5G(5860, 149), /* 5860 MHz */
++	CHAN5G(5865, 150), /* 5865 MHz */
++	CHAN5G(5870, 151), /* 5870 MHz */
++	CHAN5G(5875, 152), /* 5875 MHz */
++	CHAN5G(5880, 153), /* 5880 MHz */
++	CHAN5G(5885, 154), /* 5885 MHz */
++	CHAN5G(5890, 155), /* 5890 MHz */
++	CHAN5G(5895, 156), /* 5895 MHz */
++	CHAN5G(5900, 157), /* 5900 MHz */
++	CHAN5G(5905, 158), /* 5905 MHz */
++	CHAN5G(5910, 159), /* 5910 MHz */
++	CHAN5G(5915, 160), /* 5915 MHz */
++	CHAN5G(5920, 161), /* 5920 MHz */
++	CHAN5G(5925, 162), /* 5925 MHz */
++	CHAN5G(5930, 163), /* 5930 MHz */
++	CHAN5G(5935, 164), /* 5935 MHz */
++	CHAN5G(5940, 165), /* 5940 MHz */
++	CHAN5G(5945, 166), /* 5945 MHz */
++	CHAN5G(5950, 167), /* 5950 MHz */
++	CHAN5G(5955, 168), /* 5955 MHz */
++	CHAN5G(5960, 169), /* 5960 MHz */
++	CHAN5G(5965, 170), /* 5965 MHz */
++	CHAN5G(5970, 171), /* 5970 MHz */
++	CHAN5G(5975, 172), /* 5975 MHz */
++	CHAN5G(5980, 173), /* 5980 MHz */
++	CHAN5G(5985, 174), /* 5985 MHz */
++	CHAN5G(5990, 175), /* 5990 MHz */
++	CHAN5G(5995, 176), /* 5995 MHz */
++	CHAN5G(6000, 177), /* 6000 MHz */
++	CHAN5G(6005, 178), /* 6005 MHz */
++	CHAN5G(6010, 179), /* 6010 MHz */
++	CHAN5G(6015, 180), /* 6015 MHz */
++	CHAN5G(6020, 181), /* 6020 MHz */
++	CHAN5G(6025, 182), /* 6025 MHz */
++	CHAN5G(6030, 183), /* 6030 MHz */
++	CHAN5G(6035, 184), /* 6035 MHz */
++	CHAN5G(6040, 185), /* 6040 MHz */
++	CHAN5G(6045, 186), /* 6045 MHz */
++	CHAN5G(6050, 187), /* 6050 MHz */
++	CHAN5G(6055, 188), /* 6055 MHz */
++	CHAN5G(6060, 189), /* 6060 MHz */
++	CHAN5G(6065, 190), /* 6065 MHz */
++	CHAN5G(6070, 191), /* 6070 MHz */
++	CHAN5G(6075, 192), /* 6075 MHz */
++	CHAN5G(6080, 193), /* 6080 MHz */
++	CHAN5G(6085, 194), /* 6085 MHz */
++	CHAN5G(6090, 195), /* 6090 MHz */
++	CHAN5G(6095, 196), /* 6095 MHz */
++	CHAN5G(6100, 197), /* 6100 MHz */
+ };
+ 
+ /* Atheros hardware rate code addition for short preamble */
+--- a/drivers/net/wireless/ath/ath9k/hw.h	2021-06-06 22:16:07.989837600 +0800
++++ b/drivers/net/wireless/ath/ath9k/hw.h	2026-09-01 22:17:18.830091214 +0800
+@@ -73,7 +73,7 @@
+ 
+ #define ATH9K_RSSI_BAD			-128
+ 
+-#define ATH9K_NUM_CHANNELS	38
++#define ATH9K_NUM_CHANNELS	198
+ 
+ /* Register read/write primitives */
+ #define REG_WRITE(_ah, _reg, _val) \

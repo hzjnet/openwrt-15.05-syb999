@@ -13,7 +13,10 @@ JFFS2_BLOCKSIZE = 64k 128k 256k
 
 KERNEL_LOADADDR = 0x80060000
 
-DEVICE_VARS += NETGEAR_KERNEL_MAGIC NETGEAR_BOARD NETGEAR_ID CMDLINE CONSOLE IMAGE_SIZE BOARDNAME LOADER_FLASH_OFFS
+DEVICE_VARS += NETGEAR_KERNEL_MAGIC NETGEAR_BOARD NETGEAR_ID CMDLINE CONSOLE IMAGE_SIZE BOARDNAME LOADER_FLASH_OFFS LOADER_TYPE
+
+# loader output variant, "gz" unless a device asks for the plain binary
+LOADER_TYPE ?= gz
 
 define Build/netgear-squashfs
 	rm -rf $@.fs $@.squashfs
@@ -79,8 +82,8 @@ define Build/loader-common
 		TARGET_DIR="$(dir $@)" LOADER_NAME="$(notdir $@)" \
 		KERNEL_CMDLINE="$(CMDLINE)" BOARD="$(BOARDNAME)" \
 		LZMA_TEXT_START=0x80a00000 LOADADDR=0x80060000 \
-		$(1) compile loader.gz
-	mv "$@.gz" "$@"
+		$(1) compile loader.$(LOADER_TYPE)
+	mv "$@.$(LOADER_TYPE)" "$@"
 	rm -rf $@.src
 endef
 
@@ -96,6 +99,24 @@ define Build/loader-okli
 	dd if=$(KDIR)/loader-$(1).gz bs=7680 conv=sync of="$@.new"
 	cat "$@" >> "$@.new"
 	mv "$@.new" "$@"
+endef
+
+# Factory image for the original PISEN bootloader: a 288 byte vendor header
+# (magic values, model string, "update" action and an XOR checksum) followed
+# by a gzip compressed tar archive with two members, "uImage" - the OKLI
+# loader - and "rootfs" - the OpenWrt image.  The vendor web interface
+# extracts that archive and flashes both members into the corresponding
+# vendor partitions, so the archive must keep those names.
+define Build/pisen-wmb001n-factory
+	mkdir -p "$@.tmp"
+	cp "$(KDIR)/loader-$(word 1,$(1)).uImage" "$@.tmp/uImage"
+	cp "$@" "$@.tmp/rootfs"
+	cp bin/pisen_wmb001n_factory-header.bin "$@.new"
+	$(TAR) -cp --numeric-owner --owner=0 --group=0 --mode=a-s --sort=name \
+		$(if $(SOURCE_DATE_EPOCH),--mtime="@$(SOURCE_DATE_EPOCH)") \
+		-C "$@.tmp" . | gzip -9n >> "$@.new"
+	mv "$@.new" "$@"
+	rm -rf "$@.tmp"
 endef
 
 define Build/copy-file
@@ -144,19 +165,40 @@ define Device/weio
 endef
 TARGET_DEVICES += weio
 
-define Device/hq65
-  BOARDNAME = HQ65
+define Device/H3C-WTU430H
+  BOARDNAME = H3C-WTU430H
+  CONSOLE = ttyATH0,115200
+  KERNEL_SIZE := 1472k
+  ROOTFS_SIZE := 14528k
+  IMAGE_SIZE := 16000k
+  MTDPARTS := spi0.0:256k(u-boot)ro,64k(u-boot-env)ro,14528k(rootfs),1472k(kernel),64k(art)ro,16000k@0x50000(firmware)
+  IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | pad-to $$$$(ROOTFS_SIZE) | append-kernel | check-size $$$$(IMAGE_SIZE)
+endef
+TARGET_DEVICES += H3C-WTU430H
+
+define Device/100mshBOX-HQ65
+  BOARDNAME = 100mshBOX-HQ65
   IMAGE_SIZE = 16000k
   CONSOLE = ttyS0,115200
   MTDPARTS = spi0.0:256k(u-boot)ro,64k(u-boot-env),16000k(firmware),64k(art)ro
 endef
-TARGET_DEVICES += hq65
+TARGET_DEVICES += 100mshBOX-HQ65
+
+define Device/100mshBOX-HQ65-RTC-DS1307
+  BOARDNAME = 100mshBOX-HQ65-RTC-DS1307
+  IMAGE_SIZE = 16000k
+  CONSOLE = ttyS0,115200
+  MTDPARTS = spi0.0:256k(u-boot)ro,64k(u-boot-env),16000k(firmware),64k(art)ro
+endef
+TARGET_DEVICES += 100mshBOX-HQ65-RTC-DS1307
 
 define Device/K2T
   BOARDNAME = K2T
-  IMAGE_SIZE = 15744k
   CONSOLE = ttyATH0,115200
+  IMAGE_SIZE := 15744k
   MTDPARTS := spi0.0:192k(u-boot)ro,64k(config)ro,320k(permanent),15744k(firmware),64k(art)ro
+  IMAGE/sysupgrade.bin := append-kernel | pad-to $$$$(BLOCKSIZE) | \
+	append-rootfs | pad-rootfs | append-metadata | check-size $$$$(IMAGE_SIZE)
 endef
 TARGET_DEVICES += K2T
 
@@ -171,6 +213,39 @@ define Device/CSAC
 endef
 TARGET_DEVICES += CSAC
 
+define Device/E8820
+  BOARDNAME = ZTE-E8820
+  CONSOLE = ttyATH0,115200
+  KERNEL_SIZE := 1472k
+  ROOTFS_SIZE := 14528k
+  IMAGE_SIZE := 16000k
+  MTDPARTS := spi0.0:256k(u-boot)ro,64k(u-boot-env)ro,14528k(rootfs),1472k(kernel),64k(art)ro,16000k@0x50000(firmware)
+  IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | pad-to $$$$(ROOTFS_SIZE) | append-kernel | check-size $$$$(IMAGE_SIZE)
+endef
+TARGET_DEVICES += E8820
+
+define Device/ap210-at-lte9x07
+  BOARDNAME = AP210-AT-LTE9X07
+  CONSOLE = ttyATH0,115200
+  KERNEL_SIZE := 1472k
+  ROOTFS_SIZE := 14528k
+  IMAGE_SIZE := 16000k
+  MTDPARTS := spi0.0:256k(u-boot)ro,64k(u-boot-env)ro,14528k(rootfs),1472k(kernel),64k(art)ro,16000k@0x50000(firmware)
+  IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | pad-to $$$$(ROOTFS_SIZE) | append-kernel | check-size $$$$(IMAGE_SIZE)
+endef
+TARGET_DEVICES += ap210-at-lte9x07
+
+define Device/ap220
+  BOARDNAME = AP220
+  CONSOLE = ttyS0,115200
+  KERNEL_SIZE := 1472k
+  ROOTFS_SIZE := 14528k
+  IMAGE_SIZE := 16000k
+  MTDPARTS := spi0.0:256k(u-boot)ro,64k(u-boot-env)ro,14528k(rootfs),1472k(kernel),64k(art),16000k@0x50000(firmware)
+  IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | pad-to $$$$(ROOTFS_SIZE) | append-kernel | check-size $$$$(IMAGE_SIZE)
+endef
+TARGET_DEVICES += ap220
+
 define Device/MI4PRO
   BOARDNAME = MI4PRO
   CONSOLE = ttyATH0,115200
@@ -182,6 +257,16 @@ define Device/MI4PRO
 endef
 TARGET_DEVICES += MI4PRO
 
+define Device/NAP-3600-P
+  BOARDNAME = NAP-3600-P
+  CONSOLE = ttyATH0,115200
+  IMAGE_SIZE := 15744k
+  MTDPARTS := spi0.0:192k(u-boot)ro,64k(config)ro,320k(permanent),15744k(firmware),64k(art)ro
+  IMAGE/sysupgrade.bin := append-kernel | pad-to $$$$(BLOCKSIZE) | \
+	append-rootfs | pad-rootfs | append-metadata | check-size $$$$(IMAGE_SIZE)
+endef
+TARGET_DEVICES += NAP-3600-P
+
 define Device/LG-A291Q
   BOARDNAME = LG-A291Q
   CONSOLE = ttyATH0,115200
@@ -192,6 +277,17 @@ define Device/LG-A291Q
   IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | pad-to $$$$(ROOTFS_SIZE) | append-kernel | check-size $$$$(IMAGE_SIZE)
 endef
 TARGET_DEVICES += LG-A291Q
+
+define Device/sj-wp35
+  BOARDNAME = SJ-WP35
+  CONSOLE = ttyS0,115200
+  KERNEL_SIZE := 1472k
+  ROOTFS_SIZE := 14528k
+  IMAGE_SIZE := 16000k
+  MTDPARTS := spi0.0:256k(u-boot)ro,64k(u-boot-env)ro,14528k(rootfs),1472k(kernel),64k(art),16000k@0x50000(firmware)
+  IMAGE/sysupgrade.bin := append-rootfs | pad-rootfs | pad-to $$$$(ROOTFS_SIZE) | append-kernel | check-size $$$$(IMAGE_SIZE)
+endef
+TARGET_DEVICES += sj-wp35
 
 define Device/xinxang-x-wap750
   BOARDNAME := XINXANG-X-WAP750
@@ -562,6 +658,64 @@ define Device/tl-wr720n-v4
 endef
 TARGET_DEVICES += tl-wr703n-v1 tl-wr710n-v1 tl-wr710n-v2 tl-wr720n-v3 tl-wr720n-v4
 
+define Device/pisen-wmb001n-breed
+    $(Device/tplink-16mlzma)
+    BOARDNAME := PISEN_WMB001N
+    DEVICE_PROFILE := PISEN-WMB001N
+    TPLINK_HWID := 0x30100102
+    CONSOLE := ttyATH0,115200
+endef
+TARGET_DEVICES += pisen-wmb001n-breed
+
+# PISEN WMB001N with the original (vendor) bootloader and flash layout, see
+# the comment in mach-pisen-wmb001n.c.  The vendor kernel partition (2MB at
+# 0xde0000) is too small for the kernel, so it holds an OKLI loader instead.
+# That loader is booted by the vendor bootloader and loads the kernel from
+# the OKLI uImage at 0x20000, which is the beginning of the vendor rootfs
+# partition and also the start of the OpenWrt "firmware" partition.
+#
+# factory.bin is in the vendor's own image format (288 byte header plus a
+# tar.gz holding "uImage" and "rootfs") so that it can be flashed through
+# the vendor web interface.  sysupgrade.bin is the plain OpenWrt image for
+# that "firmware" partition; the loader lives in its own read-only
+# partition and is only ever written by the factory image.
+define Device/pisen-wmb001n
+    BOARDNAME := PISEN_WMB001N
+    DEVICE_PROFILE := PISEN-WMB001N
+    IMAGE_SIZE := 14080k
+    CONSOLE := ttyATH0,115200
+    DEVICE_PACKAGES := kmod-i2c-core kmod-i2c-gpio kmod-usb2
+    LOADER_TYPE := bin
+    LOADER_FLASH_OFFS := 0x20000
+    COMPILE := loader-$(1).uImage
+    COMPILE/loader-$(1).uImage := loader-okli-compile | pad-to 64k | lzma | uImage lzma
+    KERNEL := kernel-bin | patch-cmdline | lzma | uImage lzma -M 0x4f4b4c49
+    IMAGES := sysupgrade.bin factory.bin
+    IMAGE/sysupgrade.bin := append-kernel $$$$(BLOCKSIZE) | append-rootfs | pad-rootfs | check-size $$$$(IMAGE_SIZE)
+    IMAGE/factory.bin := append-kernel $$$$(BLOCKSIZE) | append-rootfs | pad-rootfs | check-size $$$$(IMAGE_SIZE) | pisen-wmb001n-factory $(1)
+endef
+TARGET_DEVICES += pisen-wmb001n
+
+# ZMTEL ZM-WR2500 (CN6619): AR9341 4G LTE CPE.
+# 16MB standard OpenWrt layout (after uboot_mod replace):
+# 128k u-boot + 64k u-boot-env + 16128k firmware (0x30000-0xFF0000) + 64k art.
+# Kernel uImage at firmware base - uboot_mod bootm 0x9f030000.
+define Device/zmwr2500
+    BOARDNAME := ZM-WR2500
+    DEVICE_PROFILE := ZMWR2500
+    IMAGE_SIZE := 16128k
+    CONSOLE := ttyS0,115200
+endef
+TARGET_DEVICES += zmwr2500
+
+define Device/pisen-wmm003n
+    $(Device/tplink-8mlzma)
+    BOARDNAME := PISEN-WMM003N
+    DEVICE_PROFILE := PISEN-WMM003N
+    TPLINK_HWID := 0x07430003
+    CONSOLE := ttyATH0,115200
+endef
+
 define Device/tl-wr740n-v4
     $(Device/tplink-4mlzma)
     BOARDNAME := TL-WR741ND-v4
@@ -630,7 +784,7 @@ define Device/tl-wr743nd-v2
     TPLINK_HWID := 0x07430002
     CONSOLE := ttyATH0,115200
 endef
-TARGET_DEVICES += tl-wr740n-v4 tl-wr740n-v5 tl-wr740n-v6 tl-wr741nd-v1 tl-wr741nd-v2 tl-wr741nd-v4 tl-wr741nd-v5 mw153r tl-wr743nd-v2
+TARGET_DEVICES += pisen-wmm003n tl-wr740n-v4 tl-wr740n-v5 tl-wr740n-v6 tl-wr741nd-v1 tl-wr741nd-v2 tl-wr741nd-v4 tl-wr741nd-v5 mw153r tl-wr743nd-v2
 
 define Device/fap-022wld
     $(Device/tplink-16mlzma)
@@ -644,6 +798,34 @@ define Device/ikuai-ap
     BOARDNAME := iKuai-Panel-AP
     DEVICE_PROFILE := ikuai-ap
     TPLINK_HWID := 0x08410016
+endef
+
+define Device/kisslink-nb1210
+    $(Device/tplink-16mlzma)
+    BOARDNAME := KISSLINK-NB1210
+    DEVICE_PROFILE := kisslink-nb1210
+    TPLINK_HWID := 0x08410019
+endef
+
+define Device/kisslink-nb1210-i2s
+    $(Device/tplink-16mlzma)
+    BOARDNAME := KISSLINK-NB1210-I2S
+    DEVICE_PROFILE := kisslink-nb1210-i2s
+    TPLINK_HWID := 0x08410019
+endef
+
+define Device/urouter-plus
+    $(Device/tplink-16mlzma)
+    BOARDNAME := uRouter-Plus
+    DEVICE_PROFILE := urouter-plus
+    TPLINK_HWID := 0x08410020
+endef
+
+define Device/wap2600-211-pe
+    $(Device/tplink-16mlzma)
+    BOARDNAME := WAP2600-211-PE
+    DEVICE_PROFILE := wap2600-211-pe
+    TPLINK_HWID := 0x08410021
 endef
 
 define Device/tl-wr841n-v8
@@ -701,7 +883,7 @@ define Device/tl-wr847n-v8
     DEVICE_PROFILE := TLWR841
     TPLINK_HWID := 0x08470008
 endef
-TARGET_DEVICES += fap-022wld ikuai-ap tl-wr841n-v8 tl-wr841n-v9 tl-wr841n-v10 tl-wr841n-v11 tl-mw300-r4 tl-wr842n-v2 tl-wr843nd-v1 tl-wr847n-v8
+TARGET_DEVICES += fap-022wld ikuai-ap kisslink-nb1210 kisslink-nb1210-i2s urouter-plus wap2600-211-pe tl-wr841n-v8 tl-wr841n-v9 tl-wr841n-v10 tl-wr841n-v11 tl-mw300-r4 tl-wr842n-v2 tl-wr843nd-v1 tl-wr847n-v8
 
 define Device/pisen-wfr101n
     $(Device/tplink-16mlzma)
@@ -710,20 +892,13 @@ define Device/pisen-wfr101n
     TPLINK_HWID := 0x30100101
 endef
 
-define Device/pisen-wmb001n
-    $(Device/tplink-16mlzma)
-    BOARDNAME := PISEN_WMB001N
-    DEVICE_PROFILE := PISEN
-    TPLINK_HWID := 0x30100102
-endef
-
 define Device/pisen-wpr003n
     $(Device/tplink-16mlzma)
     BOARDNAME := PISEN_WPR003N
     DEVICE_PROFILE := PISEN
     TPLINK_HWID := 0x30100103
 endef
-TARGET_DEVICES += pisen-wfr101n pisen-wmb001n pisen-wpr003n
+TARGET_DEVICES += pisen-wfr101n pisen-wpr003n
 
 define Device/tl-wr941nd-v5
     $(Device/tplink-4mlzma)

@@ -13,6 +13,9 @@ ramips_board_detect() {
 	machine=$(awk 'BEGIN{FS="[ \t]+:[ \t]"} /machine/ {print $2}' /proc/cpuinfo)
 
 	case "$machine" in
+	*"243P")
+		name="243p"
+		;;
 	*"7Links PX-4885")
 		name="px4885"
 		;;
@@ -30,6 +33,9 @@ ramips_board_detect() {
 		;;
 	*"Aigale Ai-BR100")
 		name="ai-br100"
+		;;
+	*"AN1201L")
+		name="an1201l"
 		;;
 	*"Airlink101 AR670W")
 		name="ar670w"
@@ -87,6 +93,15 @@ ramips_board_detect() {
 		;;
 	*"AXIMCom MR-102N")
 		name="mr-102n"
+		;;
+	*"Betterspot")
+		name="betterspot"
+		;;
+	*"BHU uRouter")
+		name="urouter"
+		;;
+	*"BHU uRouter SE")
+		name="urouter-se"
 		;;
 	*"Buffalo WSR-600DHP")
 		name="wsr-600"
@@ -163,6 +178,9 @@ ramips_board_detect() {
 	*"Edimax BR-6475nD")
 		name="br-6475nd"
 		;;
+	*"ENJOY LINK")
+		name="enjoylink"
+		;;
 	*"F7C027")
 		name="f7c027"
 		;;
@@ -174,6 +192,9 @@ ramips_board_detect() {
 		;;
 	*"Hauppauge Broadway")
 		name="broadway"
+		;;
+	*"Hiker X9")
+		name="x9"
 		;;
 	*"Huawei D105")
 		name="d105"
@@ -205,6 +226,9 @@ ramips_board_detect() {
 	*"HAME MPR-A2")
  		name="mpr-a2"
  		;;
+	*"DELUX IU-01W")
+		name="iu-01w"
+		;;
 	*"Kingston MLW221")
 		name="mlw221"
 		;;
@@ -228,6 +252,12 @@ ramips_board_detect() {
 		;;
 	*"ZYXEL WNA4320 v2")
 		name="wna4320v2"
+		;;
+	*"MAIPU IGW401-100-P")
+		name="maipu-igw401-100-p"
+		;;
+	*"MEILUYOU-P1")
+		name="meiluyou-p1"
 		;;
 	*"Microduino MicroWRT")
 		name="microwrt"
@@ -421,8 +451,14 @@ ramips_board_detect() {
 	*"XiaoYu XY-C5")
 		name="xiaoyu-xy-c5"
 		;;
+	*"Yoobao YB-801")
+		name="yb-801"
+		;;
 	*"HG255D")
 		name="hg255d"
+		;;
+	*"HN1200")
+		name="hn1200"
 		;;
 	*"V22SG")
 		name="v22sg"
@@ -514,6 +550,9 @@ ramips_board_detect() {
 	*"TPLINK WDR5640 v1")
 		name="wdr5640v1"
 		;;
+	*"Witown TreeBear")
+		name="treebear"
+		;;
 	*"360 P2")
 		name="360p2"
 		;;
@@ -541,6 +580,9 @@ ramips_board_detect() {
 	*"JCG-Y2")
 		name="jcg-y2"
 		;;
+	*"JCG Q20")
+		name="jcg-q20"
+		;;
 	*"ZBT-WE1326")
 		name="zbt-we1326"
 		;;
@@ -549,6 +591,9 @@ ramips_board_detect() {
 		;;
 	*"ZTE E8820S")
 		name="zte-e8820s"
+		;;
+	*"Adtran 831-t5"*)
+		name="adtran-831-t5"
 		;;
 	*)
 		name="generic"

@@ -46,10 +46,23 @@ ap113)
 	ucidef_set_led_usbdev "usb" "USB" "ap113:green:usb" "1-1"
 	;;
 
+ap210-at-lte9x07)
+	ucidef_set_led_default "status" "STATUS" "lte9x07:green:status" "0"
+	;;
+
+ap220)
+	ucidef_set_led_default "red" "RED" "ap220:red:status" "0"
+	ucidef_set_led_default "green" "GREEN" "ap220:green:status" "1"
+	;;
+	
 belair20e11)
 	ucidef_set_led_wlan "wlan2g" "WLAN2G" "belair:blue:wlan2g" "phy0tpt"
 	ucidef_set_led_wlan "wlan5g" "WLAN5G" "belair:blue:wlan5g" "phy1tpt"
 	ucidef_set_led_switch "internet" "INTERNET" "belair:blue:internet" "switch0" "0x20"
+	;;
+
+e8820)
+	ucidef_set_led_wlan "wlan2g" "WLAN2G" "e8820:green:wlan2g" "phy1tpt"
 	;;
 
 k2t)
@@ -256,9 +269,21 @@ hornet-ub-x2)
 	ucidef_set_led_usbdev "usb" "USB" "alfa:blue:usb" "1-1"
 	;;
 
+h3c-wtu430h)
+	ucidef_set_led_default "orange" "ORANGE" "wtu430h:orange:power" "0"
+	ucidef_set_led_default "green" "GREEN" "wtu430h:green:power" "1"
+	ucidef_set_led_wlan "wlan" "WLAN" "wtu430h:orange:wlan" "phy0tpt"
+	;;
+
+hq65-ds1307 | \
 hq65)
-	ucidef_set_led_netdev "wan" "WAN" "hq65:green:wan" "eth0"
-	ucidef_set_led_wlan "wlan" "WLAN" "hq65:green:wlan" "phy0tpt"
+	ucidef_set_led_netdev "wan" "WAN" "hq65:green:wan" "eth0" "0"
+	ucidef_set_led_wlan "wlan" "WLAN" "hq65:green:wlan" "phy0tpt" "0"
+	;;
+
+kisslink-nb1210-i2s | \
+kisslink-nb1210)
+	ucidef_set_led_netdev "wan" "WAN" "nb1210:green:wan" "eth0"
 	;;
 
 mc-mac1200r)
@@ -325,6 +350,11 @@ mzk-w300nh)
 	ucidef_set_led_wlan "wlan" "WLAN" "planex:green:wlan" "phy0tpt"
 	;;
 
+nap-3600-p)
+	ucidef_set_led_default "led1" "LED1" "nap:green:led1" "1"
+	ucidef_set_led_default "led2" "LED2" "nap:orange:led2" "1"
+	;;
+
 nbg460n_550n_550nh)
 	ucidef_set_led_wlan "wlan" "WLAN" "nbg460n:green:wlan" "phy0tpt"
 	;;
@@ -358,8 +388,41 @@ om5p-ac)
 	ucidef_set_led_netdev "port2" "port2" "om5pac:blue:wan" "eth1"
 	;;
 
+pisen-wfr101n)
+	ucidef_set_led_wlan "wlan" "WLAN" "pisen:blue:wlan" "phy0tpt"
+	ucidef_set_led_netdev "lan" "LAN" "pisen:blue:lan" "eth0"
+	ucidef_set_led_netdev "wan" "WAN" "pisen:blue:wan" "eth1"
+	ucidef_set_led_usbdev "usb" "USB" "pisen:blue:usb" "1-1"
+	;;
+
+pisen-wmb001n)
+	ucidef_set_led_wlan "wlan" "WLAN" "pisen:blue:wlan" "phy0radio"
+	;;
+
+zmwr2500)
+	# The mach file (mach-cn6619.c) registers the LEDs with the
+	# "cn6619:" prefix, not "zmtel:" - the old names never matched, so
+	# none of these LEDs were configured.  There is no dedicated LTE
+	# LED either; rssimax is used for the 4G link.
+	ucidef_set_led_netdev "lte" "LTE" "cn6619:green:rssimax" "eth2"
+	ucidef_set_led_netdev "tel" "TEL" "cn6619:green:tel" "eth0"
+	ucidef_set_led_wlan "wlan" "WLAN" "cn6619:green:wps" "phy0radio"
+	;;
+
+pisen-wmm003n)
+	ucidef_set_led_wlan "wlan" "WLAN" "pisen:blue:wlan" "phy0tpt"
+	;;
+
 qihoo-c301)
 	ucidef_set_led_wlan "wlan2g" "WLAN2G" "qihoo:red:status" "phy1tpt"
+	;;
+
+sj-wp35)
+	ucidef_set_led_netdev "wan" "WAN" "wp35:green:wan" "eth1"
+	ucidef_set_led_switch "lan1" "LAN1" "wp35:green:lan1" "switch0" "0x10"
+	ucidef_set_led_switch "lan2" "LAN2" "wp35:green:lan2" "switch0" "0x08"
+	ucidef_set_led_switch "lan3" "LAN3" "wp35:green:lan3" "switch0" "0x04"
+	ucidef_set_led_switch "lan4" "LAN4" "wp35:green:lan4" "switch0" "0x02"
 	;;
 
 smart-300)
@@ -536,7 +599,8 @@ tl-wr941nd-v5)
 	;;
 
 tl-mw300-r4)
-	ucidef_set_led_wlan "wlan" "WLAN" "tp-link:green:wlan" "phy0tpt"
+	ucidef_set_led_netdev "wan" "WAN" "tp-link:green:wan" "eth0"
+	ucidef_set_led_wlan "wlan" "WLAN" "tp-link:green:wlan" "phy0radio"
 	;;
 
 tl-wr941nd-v6)

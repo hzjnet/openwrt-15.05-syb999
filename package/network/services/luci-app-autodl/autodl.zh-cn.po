@@ -4,6 +4,33 @@ msgstr "Content-Type: text/plain; charset=UTF-8\n"
 msgid "Assistant for automatic download"
 msgstr "自动下载助手"
 
+msgid "Basic Setting for Video"
+msgstr "视频基本设置"
+
+msgid "Video URL"
+msgstr "视频节目URL地址"
+
+msgid "require: pip install pycryptodome"
+msgstr "需要python3环境及pycryptodome库"
+
+msgid "Download Videos directory"
+msgstr "视频节目下载目录"
+
+msgid "Videos Name"
+msgstr "视频节目的名称"
+
+msgid "Start number of video files"
+msgstr "起始集数"
+
+msgid "End number of video files"
+msgstr "结束集数"
+
+msgid "Videos Download Page"
+msgstr "视频下载页面"
+
+msgid "Download from https://www.qdm88.com"
+msgstr "趣动漫下载页面"
+
 msgid "Basic Setting for Audio"
 msgstr "音频基本设置"
 
@@ -70,8 +97,8 @@ msgstr "想要获取VIP音频"
 msgid "You must have VIP accout"
 msgstr "你必须有VIP账户"
 
-msgid "The value with Account Cookie name: 1＆_token"
-msgstr "帐户Cookie名称为1＆_token的值"
+msgid "All the values associated with a cookie"
+msgstr "帐户Cookie内所有的值"
 
 msgid "Using The Cookie of VIP account to get VIP audios"
 msgstr "使用VIP账号Cookie获取VIP音频"

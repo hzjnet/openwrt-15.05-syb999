@@ -107,6 +107,9 @@ get_status_led() {
 	dw33d)
 		status_led="dw33d:blue:status"
 		;;
+	e8820)
+		status_led="e8820:green:system"
+		;;
 	eap300v2)
 		status_led="engenius:blue:power"
 		;;
@@ -135,6 +138,9 @@ get_status_led() {
 	esr900)
 		status_led="engenius:amber:power"
 		;;
+	h3c-wtu430h)
+		status_led="wtu430h:orange:power"
+		;;
 	hiwifi-hc6361)
 		status_led="hiwifi:blue:system"
 		;;
@@ -148,6 +154,12 @@ get_status_led() {
 		;;
 	ls-sr71)
 		status_led="ubnt:green:d22"
+		;;
+	ap210-at-lte9x07)
+		status_led="lte9x07:green:status"
+		;;
+	ap220)
+		status_led="ap220:green:status"
 		;;
 	mc-mac1200r)
 		status_led="mercury:green:system"
@@ -297,13 +309,25 @@ get_status_led() {
 	tl-wr841n-v7 | \
 	tl-wr841n-v8 | \
 	tl-wr841n-v11 | \
-	tl_mw300_r4 | \
-	pisen_wmb001n | \
+	tl-mw300-r4 | \
 	tl-wa830re-v2 | \
 	tl-wr842n-v2 | \
 	tl-wr941nd | \
 	tl-wr941nd-v5)
 		status_led="tp-link:green:system"
+		;;
+	zmwr2500)
+		# This board has no "system" LED.  The mach file registers
+		# cn6619:green:{tel,rssimax,rssihigh,rssimedium,rssilow,lan,wps};
+		# the LAN one is not used by 01_leds, so use it for the status.
+		status_led="cn6619:green:lan"
+		;;
+	pisen-wmb001n)
+		# The board has only one LED besides the volume bar: the wifi
+		# one, which the vendor firmware (and the upstream ath79 DTS,
+		# led-boot/failsafe/running/upgrade = &wifi) uses as the system
+		# status indicator.
+		status_led="pisen:blue:wlan"
 		;;
 	mw153r)
 		status_led="mw153r:green:system"

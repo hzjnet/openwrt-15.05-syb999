@@ -14,6 +14,7 @@ function ucidefault() {
 	uci set ffmpegtool.@ffmpegtool[0].audio_merge="0" 2>&1 >/dev/null
 	uci set ffmpegtool.@ffmpegtool[0].audio_ready="0" 2>&1 >/dev/null
 	uci set ffmpegtool.@ffmpegtool[0].image_effects="0" 2>&1 >/dev/null
+	uci set ffmpegtool.@ffmpegtool[0].video_expan="0" 2>&1 >/dev/null
 	uci set ffmpegtool.@ffmpegtool[0].video_frames="" 2>&1 >/dev/null
 	uci set ffmpegtool.@ffmpegtool[0].vide_duration="" 2>&1 >/dev/null
 	uci set ffmpegtool.@ffmpegtool[0].picture_tovideo="" 2>&1 >/dev/null
@@ -28,6 +29,7 @@ function ucidefault() {
 function testdestpath() {
 	if [ ! -d "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)" ]; then
 		mkdir -p "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)"
+		chmod 777 -R "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)"
 	fi
 }
 
@@ -154,15 +156,15 @@ function pictovideo() {
 	echo " $input ----> 图片转换视频中... " >> /tmp/ffmpeg.log
 	if [ "$(uci get ffmpegtool.@ffmpegtool[0].image_effects)" == "1" ];then
 		if [ "$pic" == "" ];then
-			ffmpeg -loop 1 -f image2 $param_frames_num $param_duration -i "$input" -filter_complex $effects_param $resolution $param_libx2645 $param_copy "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)/merge-$(date +%s).$param_format" -y
+			ffmpeg -loop 1 -f image2 $param_frames_num $param_duration -i "$input" -filter_complex $effects_param $resolution $param_libx2645 $param_copy $param_fix_android "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)/merge-$(date +%s).$param_format" -y
 		else
-			ffmpeg -loop 1 -f image2 $param_frames_num $param_duration -i "$input" -filter_complex $effects_param $resolution $param_libx2645 $param_copy "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)/$pic.tmp.ts" -y
+			ffmpeg -loop 1 -f image2 $param_frames_num $param_duration -i "$input" -filter_complex $effects_param $resolution $param_libx2645 $param_copy $param_fix_android "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)/$pic.tmp.ts" -y
 		fi
 	else
 		if [ "$pic" == "" ];then
-			ffmpeg -loop 1 -f image2 $param_frames_num $param_duration -i "$input" $resolution $param_libx2645 $param_copy "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)/merge-$(date +%s).$param_format" -y
+			ffmpeg -loop 1 -f image2 $param_frames_num $param_duration -i "$input" $resolution $param_libx2645 $param_copy $param_fix_android "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)/merge-$(date +%s).$param_format" -y
 		else
-			ffmpeg -loop 1 -f image2 $param_frames_num $param_duration -i "$input" $resolution $param_libx2645 $param_copy "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)/$pic.tmp.ts" -y
+			ffmpeg -loop 1 -f image2 $param_frames_num $param_duration -i "$input" $resolution $param_libx2645 $param_copy $param_fix_android "$(uci get ffmpegtool.@ffmpegtool[0].dest_directory_path)/$pic.tmp.ts" -y
 		fi
 	fi
 	echo "转换完毕!" >> /tmp/ffmpeg.log

@@ -2,30 +2,43 @@
 # Copyright (C) 2008-2022 OpenWrt.org
 
 START=99
-USE_PROCD=1
 
-PROG="/usr/bin/pppwn"
+PROG=/usr/bin/pppwn
 
-start_service() {
-    config_load "pppwn"
+start() {
+	config_load "pppwn"
+	
+	config_get "source" "config" "source"
+	config_get "fwver" "config" "fwver"
+	
+	local enable
+	config_get_bool enable config enable 0
+	
+	[ "${enable}" -gt 0 ] || return
 
-    config_get "port" "config" "port"
-    config_get "fwver" "config" "fwver"
+	$PROG --interface $source --fw $fwver --stage1 "/etc/pppwn/stage1_$fwver.bin" --stage2 "/etc/pppwn/stage2_$fwver.bin" -a > /var/log/pppwn.log 2>&1 &
 
-    local enable
-    config_get_bool enable config enable 0
+	if [ -e "/usr/bin/pppwnlog" ];then
+		if [ -z "$(busybox ps | grep pppwnlog | grep -v grep)" ];then
+			# pppwnlog is an endless log forwarder (pppwn.log -> ssd1306.log).
+			# MUST run in background: running it in the foreground blocks
+			# /etc/init.d/pppwn restart forever, which hangs LuCI's
+			# "Applying changes" spinner on /etc/config/pppwn.
+			pppwnlog >/dev/null 2>&1 &
+		fi
+	fi
 
-    [ "${enable}" -gt 0 ] || return
-
-    procd_open_instance
-    procd_set_param command $PROG --interface "$port" --fw "$fwver" --stage1 "/etc/pppwn/stage1.bin" --stage2 "/etc/pppwn/stage2.bin" -a
-    procd_set_param stdout 1
-    #procd_set_param stderr 1
-    procd_set_param respawn                                                                                                         
-    procd_close_instance  
 }
 
-stop_service() {
-    service_stop $PROG
+stop() {
+	busybox ps | grep -v "grep" | grep "$PROG" | awk '{print $1}' | xargs kill -9 >/dev/null 2>&1
+	busybox ps | grep -v "grep" | grep "pppwnlog" | awk '{print $1}' | xargs kill -9 >/dev/null 2>&1
+	: > /var/log/pppwn.log
+	# Truncate the OLED log to 0 bytes (not 1-byte newline) so that
+	# /etc/init.d/i2c-ssd1306's "-s" check sees it as empty and regenerates
+	# its default display (date/HELLO/IP) instead of leaving the OLED blank.
+	: > /var/log/ssd1306.log
+	if [ -x /etc/init.d/i2c-ssd1306 ]; then
+		/etc/init.d/i2c-ssd1306 restart >/dev/null 2>&1
+	fi
 }
-

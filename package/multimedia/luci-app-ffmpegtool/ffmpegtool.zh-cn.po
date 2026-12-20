@@ -97,6 +97,15 @@ msgstr "一键获取输入源信息"
 msgid "Audio Setting"
 msgstr "音频设置"
 
+msgid "add silence at the beginning"
+msgstr "在开头添加静音"
+
+msgid "silent duration"
+msgstr "静音持续时间"
+
+msgid "5000 is 5 seconds"
+msgstr "5000代表5秒"
+
 msgid "separate audio"
 msgstr "分割音频"
 
@@ -226,6 +235,24 @@ msgstr "文件名设置为标题"
 msgid "replace filename with title"
 msgstr "用标题替换文件名"
 
+msgid "fix display for android"
+msgstr "修复安卓播放黑屏的问题"
+
+msgid "Adaptive Fast Filtering for Temporal Denoising‌"
+msgstr "去除声音中的噪声"
+
+msgid "value of denoising"
+msgstr "降噪值"
+
+msgid "whisper"
+msgstr "保留至轻柔的说话声"
+
+msgid "clear vocals"
+msgstr "保留至正常的说话声"
+
+msgid "speak loudly"
+msgstr "保留至响亮的说话声"
+
 msgid "Fast copy"
 msgstr "快速复制"
 
@@ -319,6 +346,42 @@ msgstr "每秒取几帧"
 msgid "black-and-white"
 msgstr "输出为黑白色"
 
+msgid "separate scenes"
+msgstr "分隔画面（从屏幕中间）"
+
+msgid "separate direction"
+msgstr "分隔方向"
+
+msgid "vertical"
+msgstr "垂直"
+
+msgid "horizontal"
+msgstr "水平"
+
+msgid "width of dividing line"
+msgstr "分隔线条的宽度"
+
+msgid "separate line color"
+msgstr "分隔线条的颜色"
+
+msgid "transparency list"
+msgstr "色彩透明度"
+
+msgid "expand canvas"
+msgstr "扩展画布"
+
+msgid "significantly solves the scale imbalance caused by changing the resolution after filling with the extended canvas"
+msgstr "显著解决了扩展画布后更改分辨率引起的显示比例问题"
+
+msgid "expand direction"
+msgstr "扩展方向"
+
+msgid "increased pixels on the canvas"
+msgstr "扩展画布需要增加的像素值"
+
+msgid "canvas color"
+msgstr "扩展画布使用的颜色"
+
 msgid "screen merge"
 msgstr "视频融合"
 
@@ -336,6 +399,15 @@ msgstr "顶部和底部"
 
 msgid "overlay in the middle"
 msgstr "中间覆盖"
+
+msgid "merge picture onto video"
+msgstr "将图片合并到视频中"
+
+msgid "overlay the picture onto the designated coordinates of the video"
+msgstr "将图片叠加到视频的指定坐标上"
+
+msgid "overlay coordinate"
+msgstr "叠加区域起始坐标"
 
 msgid "one by one"
 msgstr "一个接一个"

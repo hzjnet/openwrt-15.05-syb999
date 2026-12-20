@@ -6,6 +6,11 @@
 	compatible = "todaair-in1251y", "mediatek,mt7621-soc";
 	model = "TodaAir IN1251Y";
 
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x8000000>;
+	};
+
 	chosen {
 		bootargs = "console=ttyS0,57600";
 	};
@@ -42,16 +47,6 @@
 				};
 
 			};
-		};
-
-		i2c@900 {
-			compatible = "ralink,i2c-mt7621";
-			reg = <0x900 0x100>;
-			#address-cells = <1>;
-			#size-cells = <0>;
-			pinctrl-names = "default";
-			pinctrl-0 = <&i2c_pins>;
-			status = "okay";
 		};
 	};
 

@@ -1,6 +1,6 @@
 --- a/arch/mips/ath79/machtypes.h
 +++ b/arch/mips/ath79/machtypes.h
-@@ -16,22 +16,217 @@
+@@ -16,22 +16,230 @@
  
  enum ath79_mach_type {
  	ATH79_MACH_GENERIC = 0,
@@ -10,10 +10,13 @@
 +	ATH79_MACH_ALL0258N,		/* Allnet ALL0258N */
 +	ATH79_MACH_ALL0305,		/* Allnet ALL0305 */
 +	ATH79_MACH_ALL0315N,		/* Allnet ALL0315N */
++	ATH79_MACH_H3C_WTU430H,	/* H3C WTU430H board */
 +	ATH79_MACH_HQ65,		/* 100mshBOX HQ65 board */
++	ATH79_MACH_HQ65_DS1307,	/* 100mshBOX HQ65 board */
 +	ATH79_MACH_K2T,			/* Phicomm K2T A1/A2/A3 board */
 +	ATH79_MACH_CSAC,		/* CSAC-III board */
 +	ATH79_MACH_MI4PRO,		/* XIAOMI4-PRO */
++	ATH79_MACH_NAP_3600_P,	/* NAP-3600-P Panel AP */
 +	ATH79_MACH_LETV,		/* LETV board */
 +	ATH79_MACH_LG_A291Q,		/* LG-A291Q board */
 +	ATH79_MACH_AP113,		/* Atheros AP113 reference board */
@@ -33,6 +36,7 @@
 +	ATH79_MACH_CAP4200AG,		/* Senao CAP4200AG */
 +	ATH79_MACH_CARAMBOLA2,		/* 8devices Carambola2 */
 +	ATH79_MACH_CPE510,		/* TP-LINK CPE510 */
++	ATH79_MACH_CN6619,		/* BAICELLS CN6619 */
  	ATH79_MACH_DB120,		/* Atheros DB120 reference board */
  	ATH79_MACH_PB44,		/* Atheros PB44 reference board */
 +	ATH79_MACH_DGL_5500_A1,		/* D-link DGL-5500 rev. A1 */
@@ -66,7 +70,11 @@
 +	ATH79_MACH_JA76PF,		/* jjPlus JA76PF */
 +	ATH79_MACH_JA76PF2,		/* jjPlus JA76PF2 */
 +	ATH79_MACH_JWAP003,		/* jjPlus JWAP003 */
++	ATH79_MACH_KISSLINK_NB1210,	/* Keewifi Kisslink NB1210 */
++	ATH79_MACH_KISSLINK_NB1210_I2S,	/* Keewifi Kisslink NB1210 */
 +	ATH79_MACH_HORNET_UB,		/* ALFA Networks Hornet-UB */
++	ATH79_MACH_AP210_AT_LTE9X07,	/* AP210-AT-LTE9X07 board */
++	ATH79_MACH_AP220,		/* AP220 board */
 +	ATH79_MACH_MR600V2,		/* OpenMesh MR600v2 */
 +	ATH79_MACH_MR600,		/* OpenMesh MR600 */
 +	ATH79_MACH_MR900,		/* OpenMesh MR900 */
@@ -112,6 +120,7 @@
 +	ATH79_MACH_RB_SXTLITE2ND,	/* Mikrotik RouterBOARD SXT Lite 2nD */
 +	ATH79_MACH_RB_SXTLITE5ND,	/* Mikrotik RouterBOARD SXT Lite 5nD */
 +	ATH79_MACH_RW2458N,		/* Redwave RW2458N */
++	ATH79_MACH_SJ_WP35,		/* SJ_WP35 */
 +	ATH79_MACH_SMART_300,		/* NC-LINK SMART-300 */
 +	ATH79_MACH_TEW_632BRP,		/* TRENDnet TEW-632BRP */
 +	ATH79_MACH_TEW_673GRU,		/* TRENDnet TEW-673GRU */
@@ -214,17 +223,51 @@
 +	ATH79_MACH_PISEN_WFR101N,       /* PISEN-WFR101N */
 +	ATH79_MACH_PISEN_WMB001N,       /* PISEN-WMB001N */
 +	ATH79_MACH_PISEN_WPR003N,       /* PISEN-WPR003N */
++	ATH79_MACH_PISEN_WMM003N,       /* PISEN WMM003N */
++	ATH79_MACH_UROUTER_PLUS,       /* BHU uRouter Plus */
++	ATH79_MACH_WAP2600_211_PE,      /* WAP2600-211-PE */
 +	ATH79_MACH_WB2000,       /* Winchannel WB2000 */
++	ATH79_MACH_ZTE_E8820,       /* ZTE E8820 */
  };
  
  #endif /* _ATH79_MACHTYPE_H */
 --- a/arch/mips/ath79/Kconfig
 +++ b/arch/mips/ath79/Kconfig
-@@ -2,6 +2,140 @@ if ATH79
+@@ -2,6 +2,170 @@ if ATH79
  
  menu "Atheros AR71XX/AR724X/AR913X machine selection"
  
++config ATH79_MACH_CN6619
++	bool "BAICELLS CN6619 support"
++	select SOC_AR934X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_USB
++	select ATH79_DEV_WMAC
++
++config ATH79_MACH_H3C_WTU430H
++	bool "H3C WTU430H board support"
++	select SOC_QCA956X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_WMAC
++	select ATH79_DEV_AP9X_PCI if PCI
++
 +config ATH79_MACH_HQ65
++	bool "100mshBOX HQ65 support"
++	select SOC_QCA953X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_USB
++	select ATH79_DEV_WMAC
++ 
++config ATH79_MACH_HQ65_DS1307
 +	bool "100mshBOX HQ65 support"
 +	select SOC_QCA953X
 +	select ATH79_DEV_ETH
@@ -361,7 +404,7 @@
  config ATH79_MACH_AP121
  	bool "Atheros AP121 reference board"
  	select SOC_AR933X
-@@ -11,62 +134,1090 @@ config ATH79_MACH_AP121
+@@ -11,62 +164,1110 @@ config ATH79_MACH_AP121
  	select ATH79_DEV_M25P80
  	select ATH79_DEV_USB
  	select ATH79_DEV_WMAC
@@ -858,6 +901,26 @@
 +	select ATH79_DEV_ETH
 +	select ATH79_DEV_GPIO_BUTTONS
 +	select ATH79_DEV_M25P80
++	select ATH79_DEV_USB
++
++config ATH79_MACH_KISSLINK_NB1210
++	bool "Keewifi Kisslink NB1210 board support"
++	select SOC_AR934X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_WMAC
++	select ATH79_DEV_USB
++
++config ATH79_MACH_KISSLINK_NB1210_I2S
++	bool "Keewifi Kisslink NB1210 board support"
++	select SOC_AR934X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_WMAC
 +	select ATH79_DEV_USB
 +
 +config ATH79_MACH_WRT160NL
@@ -1480,10 +1543,33 @@
  
  config ATH79_MACH_UBNT_XM
  	bool "Ubiquiti Networks XM/UniFi boards"
-@@ -83,6 +1234,177 @@ config ATH79_MACH_UBNT_XM
+@@ -83,6 +1284,261 @@ config ATH79_MACH_UBNT_XM
  	  Say 'Y' here if you want your kernel to support the
  	  Ubiquiti Networks XM (rev 1.0) board.
  
++config ATH79_MACH_AP210_AT_LTE9X07
++	bool "AP210-AT-LTE9X07 AP support"
++	select SOC_QCA953X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_USB
++	select ATH79_DEV_WMAC
++	select ATH79_DEV_AP9X_PCI if PCI
++
++config ATH79_MACH_AP220
++	bool "AP220 POE AP support"
++	select SOC_QCA955X
++	select ATH79_DEV_AP9X_PCI if PCI
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_NFC
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_USB
++	select ATH79_DEV_WMAC
++
 +config ATH79_MACH_TL_MW300_R4
 +	bool "TL-MW300_R4"
 +	select SOC_AR934X
@@ -1644,6 +1730,56 @@
 +	select ATH79_DEV_USB
 +	select ATH79_DEV_WMAC
 +
++config ATH79_MACH_PISEN_WMM003N
++	bool "PISEN WMM003N support"
++	select SOC_AR933X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_USB
++	select ATH79_DEV_WMAC
++
++config ATH79_MACH_SJ_WP35
++	bool "SJ-WP35 board support"
++	select SOC_QCA953X
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_USB
++	select ATH79_DEV_WMAC
++	select ATH79_DEV_AP9X_PCI if PCI
++
++config ATH79_MACH_NAP_3600_P
++	bool "NAP-3600-P Panel AP support"
++	select SOC_QCA956X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_WMAC
++	select ATH79_DEV_AP9X_PCI if PCI
++
++config ATH79_MACH_UROUTER_PLUS
++	bool "BHU uRouter Plus board support"
++	select SOC_AR934X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_WMAC
++	select ATH79_DEV_USB
++
++config ATH79_MACH_WAP2600_211_PE
++	bool "WAP2600-211-PE POE AP support"
++	select SOC_AR934X
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_WMAC
++	select ATH79_DEV_USB
++
 +config ATH79_MACH_WB2000
 +	bool "Winchannel WB2000 board support"
 +	select SOC_AR934X
@@ -1655,10 +1791,21 @@
 +	select ATH79_DEV_USB
 +	select ATH79_DEV_WMAC
 +
++config ATH79_MACH_ZTE_E8820
++	bool "ZTE E8820 support"
++	select SOC_QCA956X
++	select ATH79_DEV_AP9X_PCI if PCI
++	select ATH79_DEV_ETH
++	select ATH79_DEV_GPIO_BUTTONS
++	select ATH79_DEV_LEDS_GPIO
++	select ATH79_DEV_M25P80
++	select ATH79_DEV_USB
++	select ATH79_DEV_WMAC
++
  endmenu
  
  config SOC_AR71XX
-@@ -124,7 +1406,10 @@ config ATH79_DEV_DSA
+@@ -124,7 +1540,10 @@ config ATH79_DEV_DSA
  config ATH79_DEV_ETH
  	def_bool n
  
@@ -1670,7 +1817,7 @@
  	def_bool n
  
  config ATH79_DEV_GPIO_BUTTONS
-@@ -154,6 +1439,11 @@ config ATH79_PCI_ATH9K_FIXUP
+@@ -154,6 +1583,11 @@ config ATH79_PCI_ATH9K_FIXUP
  	def_bool n
  
  config ATH79_ROUTERBOOT
@@ -1684,7 +1831,7 @@
  endif
 --- a/arch/mips/ath79/Makefile
 +++ b/arch/mips/ath79/Makefile
-@@ -38,9 +38,145 @@ obj-$(CONFIG_ATH79_ROUTERBOOT)		+= route
+@@ -38,9 +38,158 @@ obj-$(CONFIG_ATH79_ROUTERBOOT)		+= route
  #
  # Machines
  #
@@ -1693,7 +1840,9 @@
 +obj-$(CONFIG_ATH79_MACH_ALFA_NX)	+= mach-alfa-nx.o
 +obj-$(CONFIG_ATH79_MACH_ALL0258N)	+= mach-all0258n.o
 +obj-$(CONFIG_ATH79_MACH_ALL0315N)	+= mach-all0315n.o
++obj-$(CONFIG_ATH79_MACH_H3C_WTU430H) += mach-h3c-wtu430h.o
 +obj-$(CONFIG_ATH79_MACH_HQ65)  	+= mach-hq65.o
++obj-$(CONFIG_ATH79_MACH_HQ65_DS1307)  	+= mach-hq65-ds1307.o
 +obj-$(CONFIG_ATH79_MACH_K2T)		+= mach-k2t.o
 +obj-$(CONFIG_ATH79_MACH_CSAC)		+= mach-csac.o
 +obj-$(CONFIG_ATH79_MACH_MI4PRO)	+= mach-mi4pro.o
@@ -1711,6 +1860,7 @@
 +obj-$(CONFIG_ATH79_MACH_BHU_BXU2000N2_A)+= mach-bhu-bxu2000n2-a.o
 +obj-$(CONFIG_ATH79_MACH_CAP4200AG)	+= mach-cap4200ag.o
 +obj-$(CONFIG_ATH79_MACH_CPE510)		+= mach-cpe510.o
++obj-$(CONFIG_ATH79_MACH_CN6619)		+= mach-cn6619.o
  obj-$(CONFIG_ATH79_MACH_DB120)		+= mach-db120.o
 +obj-$(CONFIG_ATH79_MACH_DLAN_PRO_500_WP)	+= mach-dlan-pro-500-wp.o
 +obj-$(CONFIG_ATH79_MACH_DLAN_PRO_1200_AC)	+= mach-dlan-pro-1200-ac.o
@@ -1738,7 +1888,11 @@
 +obj-$(CONFIG_ATH79_MACH_IKUAI_AP)		+= mach-ikuai-ap.o
 +obj-$(CONFIG_ATH79_MACH_JA76PF)		+= mach-ja76pf.o
 +obj-$(CONFIG_ATH79_MACH_JWAP003)	+= mach-jwap003.o
++obj-$(CONFIG_ATH79_MACH_KISSLINK_NB1210)	+= mach-kisslink-nb1210.o
++obj-$(CONFIG_ATH79_MACH_KISSLINK_NB1210_I2S)	+= mach-kisslink-nb1210-i2s.o
 +obj-$(CONFIG_ATH79_MACH_HORNET_UB)	+= mach-hornet-ub.o
++obj-$(CONFIG_ATH79_MACH_AP210_AT_LTE9X07)	+= mach-ap210-at-lte9x07.o
++obj-$(CONFIG_ATH79_MACH_AP220)	+= mach-ap220.o
 +obj-$(CONFIG_ATH79_MACH_MR600)		+= mach-mr600.o
 +obj-$(CONFIG_ATH79_MACH_MR900)		+= mach-mr900.o
 +obj-$(CONFIG_ATH79_MACH_MYNET_N600)	+= mach-mynet-n600.o
@@ -1746,6 +1900,7 @@
 +obj-$(CONFIG_ATH79_MACH_MYNET_REXT)	+= mach-mynet-rext.o
 +obj-$(CONFIG_ATH79_MACH_MZK_W04NU)	+= mach-mzk-w04nu.o
 +obj-$(CONFIG_ATH79_MACH_MZK_W300NH)	+= mach-mzk-w300nh.o
++obj-$(CONFIG_ATH79_MACH_NAP_3600_P)	+= mach-nap-3600-p.o
 +obj-$(CONFIG_ATH79_MACH_NBG460N)	+= mach-nbg460n.o
 +obj-$(CONFIG_ATH79_MACH_OM2P)		+= mach-om2p.o
 +obj-$(CONFIG_ATH79_MACH_OM5P)		+= mach-om5p.o
@@ -1762,6 +1917,7 @@
 +obj-$(CONFIG_ATH79_MACH_RB2011)		+= mach-rb2011.o
 +obj-$(CONFIG_ATH79_MACH_RBSXTLITE)	+= mach-rbsxtlite.o
 +obj-$(CONFIG_ATH79_MACH_RW2458N)	+= mach-rw2458n.o
++obj-$(CONFIG_ATH79_MACH_SJ_WP35)	+= mach-sj-wp35.o
 +obj-$(CONFIG_ATH79_MACH_SMART_300)	+= mach-smart-300.o
 +obj-$(CONFIG_ATH79_MACH_TEW_632BRP)	+= mach-tew-632brp.o
 +obj-$(CONFIG_ATH79_MACH_TEW_673GRU)	+= mach-tew-673gru.o
@@ -1829,7 +1985,11 @@
 +obj-$(CONFIG_ATH79_MACH_PISEN_WFR101N)	+= mach-pisen-wfr101n.o
 +obj-$(CONFIG_ATH79_MACH_PISEN_WMB001N)	+= mach-pisen-wmb001n.o
 +obj-$(CONFIG_ATH79_MACH_PISEN_WPR003N)	+= mach-pisen-wpr003n.o
++obj-$(CONFIG_ATH79_MACH_PISEN_WMM003N)	+= mach-pisen-wmm003n.o
++obj-$(CONFIG_ATH79_MACH_UROUTER_PLUS)	+= mach-urouter-plus.o
++obj-$(CONFIG_ATH79_MACH_WAP2600_211_PE)	+= mach-wap2600-211-pe.o
 +obj-$(CONFIG_ATH79_MACH_WB2000)	+= mach-wb2000.o
++obj-$(CONFIG_ATH79_MACH_ZTE_E8820)	+= mach-e8820.o
 --- a/arch/mips/ath79/prom.c
 +++ b/arch/mips/ath79/prom.c
 @@ -180,6 +180,12 @@ void __init prom_init(void)

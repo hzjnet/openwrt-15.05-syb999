@@ -29,7 +29,7 @@ $(eval $(call Profile,CPE510))
 
 define Profile/fap-022wld
 	NAME:=PHICOMM FAP-022WLD
-	PACKAGES:=panel-ap-setup
+	PACKAGES:=panel-ap-setup kmod-sound-ap123-ak4430 mpg123 luci-app-squeezelite
 endef
 
 define Profile/fap-022wld/Description
@@ -47,6 +47,26 @@ define Profile/ikuai-ap/Description
 	Package set optimized for the ikuai Panel AP.
 endef
 $(eval $(call Profile,ikuai-ap))
+
+
+define Profile/kisslink-nb1210
+	NAME:=Keewifi Kisslink NB1210
+	PACKAGES:=kmod-usb-core kmod-usb2 kmod-mtd-rw panel-ap-setup kmod-i2c-gpio i2c-tools
+endef
+define Profile/kisslink-nb1210/Description
+	Package set optimized for the Keewifi Kisslink NB1210 router.
+endef
+$(eval $(call Profile,kisslink-nb1210))
+
+
+define Profile/kisslink-nb1210-i2s
+	NAME:=Keewifi Kisslink NB1210 I2S
+	PACKAGES:=kmod-usb-core kmod-usb2 kmod-mtd-rw panel-ap-setup kmod-sound-ap123-ak4430
+endef
+define Profile/kisslink-nb1210-i2s/Description
+	Package set optimized for the Keewifi Kisslink NB1210 router.
+endef
+$(eval $(call Profile,kisslink-nb1210-i2s))
 
 
 define Profile/TLMR10U
@@ -367,13 +387,37 @@ $(eval $(call Profile,TLWR841))
 
 define Profile/PISEN
 	NAME:=PISEN Cloud Router
-	PACKAGES:=kmod-usb-core kmod-usb2 kmod-sound-ak4430
+	PACKAGES:=kmod-usb-core kmod-usb2 kmod-sound-ap123-ak4430
 endef
 
 define Profile/PISEN/Description
-	Package set optimized for the PISEN_WFR101N/PISEN_WMB001N/PISEN_WPR003N.
+	Package set optimized for the PISEN_WFR101N/PISEN_WPR003N.
 endef
 $(eval $(call Profile,PISEN))
+
+
+define Profile/PISEN-WMB001N
+	NAME:=PISEN_WMB001N
+	PACKAGES:=kmod-i2c-core kmod-i2c-gpio kmod-usb-core kmod-usb2 \
+		kmod-gpio-button-hotplug kmod-sound-wm8904 alsa-utils \
+		panel-ap-setup
+endef
+
+define Profile/PISEN-WMB001N/Description
+	Package set optimized for the PISEN WMB001N.
+endef
+$(eval $(call Profile,PISEN-WMB001N))
+
+
+define Profile/PISEN-WMM003N
+	NAME:=PISEN WMM003N
+	PACKAGES:=kmod-usb-core kmod-usb2
+endef
+
+define Profile/PISEN-WMM003N/Description
+	Package set optimized for the PISEN WMM003N.
+endef
+$(eval $(call Profile,PISEN-WMM003N))
 
 
 define Profile/TLWR842
@@ -431,6 +475,19 @@ endef
 $(eval $(call Profile,TLWR1043))
 
 
+define Profile/urouter-plus
+	NAME:=BHU uRouter Plus
+	PACKAGES:=kmod-usb-core kmod-usb2 kmod-mtd-rw panel-ap-setup \
+		kmod-fs-ext4 kmod-usb-storage kmod-usb-storage-extras \
+		kmod-usb-ohci kmod-usb-uhci blkid fdisk cfdisk usbutils \
+		badblocks e2fsprogs mount-utils block-mount
+endef
+define Profile/urouter-plus/Description
+	Package set optimized for the BHU uRouter Plus router.
+endef
+$(eval $(call Profile,urouter-plus))
+
+
 define Profile/TLWR2543
 	NAME:=TP-LINK TL-WR2543N/ND
 	PACKAGES:=kmod-usb-core kmod-usb2 kmod-ledtrig-usbdev
@@ -440,3 +497,14 @@ define Profile/TLWR2543/Description
 	Package set optimized for the TP-LINK TL-WR2543N/ND.
 endef
 $(eval $(call Profile,TLWR2543))
+
+
+define Profile/wap2600-211-pe
+	NAME:=WAP2600-211-PE
+	PACKAGES:=kmod-mtd-rw panel-ap-setup kmod-sound-ap123-ak4430 \
+		mpg123 alsa-utils
+endef
+define Profile/wap2600-211-pe/Description
+	Package set optimized for the WAP2600-211-PE POE AP.
+endef
+$(eval $(call Profile,wap2600-211-pe))

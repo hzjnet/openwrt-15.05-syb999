@@ -7,6 +7,7 @@
 PART_NAME=firmware
 RAMFS_COPY_DATA=/lib/ramips.sh
 
+
 platform_check_image() {
 	local board=$(ramips_board_name)
 	local magic="$(get_magic_long "$1")"
@@ -14,6 +15,7 @@ platform_check_image() {
 	[ "$#" -gt 1 ] && return 1
 
 	case "$board" in
+	243p | \
 	3g-6200n | \
 	3g-6200nl | \
 	3g150b | \
@@ -31,6 +33,7 @@ platform_check_image() {
 	awm002-evb | \
 	awm003-evb | \
 	bc2 | \
+	betterspot | \
 	broadway | \
 	bussiness-router | \
 	carambola | \
@@ -50,6 +53,7 @@ platform_check_image() {
 	dir-620-d1 | \
 	dir-810l | \
 	e1700 | \
+	enjoylink | \
 	ex2700 |\
 	esr-9753 | \
 	f7c027 | \
@@ -60,6 +64,7 @@ platform_check_image() {
 	hc5661a | \
 	hc5611 | \
 	hg255d | \
+	hn1200 | \
 	hlk-rm04 | \
 	ht-tm02 | \
 	hw550-3g | \
@@ -69,12 +74,14 @@ platform_check_image() {
 	m2m | \
 	m3 | \
 	m4 | \
+	meiluyou-p1 | \
 	microwrt | \
 	mlw221 | \
 	mlwg2 | \
 	mofi3500-3gn | \
 	mpr-a1 | \
 	mpr-a2 | \
+	iu-01w | \
 	mr-102n | \
 	mzk-w300nh2 | \
 	nbg-419n | \
@@ -101,6 +108,8 @@ platform_check_image() {
 	tew-691gr | \
 	tew-692gr | \
 	todaair-in1251y | \
+	urouter |\
+	urouter-se |\
 	ur-326n4g |\
 	ur-336un |\
 	v22rw-2x2 | \
@@ -130,8 +139,10 @@ platform_check_image() {
 	wt3020 |\
 	x5 |\
 	x8 |\
+	x9 | \
 	xiaomi-miwifi-mini |\
 	xiaoyu-xy-c5 |\
+	yb-801 | \
 	wna4320v2 |\
 	micap-1321w |\
 	miwifi-nano |\
@@ -146,6 +157,7 @@ platform_check_image() {
 	mb-0002 |\
 	newifi-d1 |\
 	newifi-d2 |\
+	treebear |\
 	jcg-y2 |\
 	k2p|\
 	zbt-we1326 |\
@@ -165,6 +177,17 @@ platform_check_image() {
 			return 1
 		}
 		return 0
+		;;
+	an1201l|\
+	hc5962|\
+	maipu-igw401-100-p|\
+	mir3g|\
+	mi-router-ac2100|\
+	nokia-a040wq |\
+	redmi-router-ac2100|\
+	zte-e8820s)
+		nand_do_platform_check "$board" "$1"
+		return $?
 		;;
 	wsr-1166)
 		[ "$magic" != "48445230" ] && {
@@ -221,6 +244,8 @@ platform_do_upgrade() {
 	local board=$(ramips_board_name)
 
 	case "$board" in
+	an1201l|\
+	maipu-igw401-100-p|\
 	mir3g|\
 	mi-router-ac2100|\
 	nokia-a040wq |\
@@ -229,6 +254,7 @@ platform_do_upgrade() {
 	hc5962)
 		nand_do_upgrade "$ARGV"
 		;;
+
 	*)
 		default_do_upgrade "$ARGV"
 		;;
